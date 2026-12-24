@@ -1,9 +1,39 @@
 const $ = (id) => document.getElementById(id);
 
+// languages the partner can speak and the coach can explain in
 const LANGUAGES = {
-  "en-IN": "English", "hi-IN": "Hindi", "bn-IN": "Bengali", "gu-IN": "Gujarati", "kn-IN": "Kannada",
-  "ml-IN": "Malayalam", "mr-IN": "Marathi", "od-IN": "Odia", "pa-IN": "Punjabi", "ta-IN": "Tamil", "te-IN": "Telugu",
+  "en-IN": "English", "ml-IN": "മലയാളം", "hi-IN": "हिन्दी", "ta-IN": "தமிழ்", "te-IN": "తెలుగు", "kn-IN": "ಕನ್ನಡ",
+  "bn-IN": "বাংলা", "mr-IN": "मराठी", "gu-IN": "ગુજરાતી", "pa-IN": "ਪੰਜਾਬੀ", "od-IN": "ଓଡ଼ିଆ",
 };
+// the website itself can be read in more languages than that
+const SITE_LANGUAGES = {
+  ...LANGUAGES,
+  "as-IN": "অসমীয়া", "ur-IN": "اردو", "ne-IN": "नेपाली", "kok-IN": "कोंकणी", "mai-IN": "मैथिली", "doi-IN": "डोगरी",
+  "sa-IN": "संस्कृतम्", "ks-IN": "کٲشُر", "sd-IN": "सिन्धी", "sat-IN": "ᱥᱟᱱᱛᱟᱲᱤ", "mni-IN": "ꯃꯤꯇꯩꯂꯣꯟ", "brx-IN": "बर’",
+};
+const RIGHT_TO_LEFT = ["ur-IN", "ks-IN"];
+let strings = {};
+let lang = "en-IN";
+const t = (text) => strings[lang]?.[text] ?? text;
+
+function say(node, text) {
+  node.dataset.i18n = text;
+  node.textContent = t(text);
+}
+
+function setLanguage(code, save = true) {
+  lang = code in SITE_LANGUAGES ? code : "en-IN";
+  document.documentElement.lang = lang.split("-")[0];
+  document.documentElement.dir = RIGHT_TO_LEFT.includes(lang) ? "rtl" : "ltr";
+  for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
+  for (const node of document.querySelectorAll("[data-i18n-placeholder]")) node.placeholder = t(node.dataset.i18nPlaceholder);
+  for (const node of document.querySelectorAll("[data-i18n-label]")) node.setAttribute("aria-label", t(node.dataset.i18nLabel));
+  $("site-language").value = lang;
+  $("help").value = lang in LANGUAGES ? lang : "en-IN";
+  if (save) {
+    try { localStorage.setItem("language", lang); } catch { /* private mode: ask again next time */ }
+  }
+}
 const TONES = [["#ffb426", "#1d1a4d"], ["#0b7478", "#fff"], ["#c8245f", "#fff"], ["#4a3fb5", "#fff"]];
 // [title, partner, goal, a line the learner might hear]
 const SCENES = [
@@ -30,7 +60,7 @@ function show(screen, focus) {
 }
 
 function fail(message) {
-  $("error").textContent = message;
+  say($("error"), message);
   $("error").hidden = false;
   $("error").scrollIntoView({ block: "nearest" });
 }
@@ -74,16 +104,17 @@ async function startScene(scene) {
   const id = ++run;
   stopRecording(true);
   session = { scene, practice: $("practice").value, help: $("help").value, level: $("level").value, history: [] };
-  $("scene-title").textContent = scene.title;
-  $("scene-goal").textContent = scene.goal;
-  $("partner-name").textContent = `You are talking to ${scene.partner.split(",")[0]}`;
+  // custom scenes arrive with their own translation; ready-made ones are looked up in the page text
+  say($("scene-title"), scene.local_title ?? scene.title);
+  say($("scene-goal"), scene.local_goal ?? scene.goal);
+  say($("partner-name"), scene.local_partner ?? scene.partner.split(",")[0]);
   $("turns").replaceChildren();
   $("rounds").replaceChildren();
   $("finish").hidden = true;
   $("practise").classList.remove("answered");
   $("mic").hidden = false;
   $("mic").disabled = true;
-  $("mic-hint").textContent = "Setting the scene…";
+  say($("mic-hint"), "Getting ready…");
   partnerSays("", null);
   show("practise", "scene-title");
   try {
@@ -93,7 +124,7 @@ async function startScene(scene) {
     for (let i = 0; i < data.rounds; i++) $("rounds").append(element("li"));
     partnerSays(data.reply, data.audio);
     $("mic").disabled = false;
-    $("mic-hint").textContent = "Tap the mic and answer";
+    say($("mic-hint"), "Tap the mic and answer");
   } catch (error) {
     if (id !== run) return;
     show("home");
@@ -147,21 +178,23 @@ async function startRecording() {
     context.close();
     $("mic").classList.remove("recording");
     $("mic").style.setProperty("--level", 0);
-    $("mic").setAttribute("aria-label", "Start recording");
+    $("mic").dataset.i18nLabel = "Start recording";
+    $("mic").setAttribute("aria-label", t("Start recording"));
     if (!current.discard && id === run) sendAnswer(new Blob(chunks, { type: current.mimeType }));
   };
   current.start();
   recorder = current;
   $("mic").disabled = false;
   $("mic").classList.add("recording");
-  $("mic").setAttribute("aria-label", "Stop recording and send");
-  $("mic-hint").textContent = "Listening. Tap again when you finish (30 seconds at most).";
+  $("mic").dataset.i18nLabel = "Stop recording and send";
+  $("mic").setAttribute("aria-label", t("Stop recording and send"));
+  say($("mic-hint"), "Listening. Tap again when you finish (30 seconds at most).");
 }
 
 async function sendAnswer(blob) {
   const id = run;
   $("mic").disabled = true;
-  $("mic-hint").textContent = "Thinking about your answer…";
+  say($("mic-hint"), "Thinking about your answer…");
   const form = new FormData();
   form.append("audio", blob, blob.type.includes("mp4") ? "answer.mp4" : "answer.webm");
   form.append("session", JSON.stringify(session));
@@ -171,33 +204,38 @@ async function sendAnswer(blob) {
     session.history.push({ who: "you", text: data.heard.slice(0, 1500) }, { who: "partner", text: data.reply.slice(0, 1500) });
     const turn = element("div", undefined, "turn");
     const coach = element("div", undefined, "coach");
-    for (const [label, text] of [["Good", data.good], ["Fix", data.fix], ["Try saying", data.better]]) {
+    for (const [label, text] of [["What you did well", data.good], ["What to fix", data.fix], ["Say it like this", data.better]]) {
       const row = element("p");
-      row.append(element("b", label), text);
+      const name = element("b");
+      say(name, label);
+      const words = element("bdi", text);
+      row.append(name, words);
       coach.append(row);
     }
-    turn.append(element("p", data.heard, "said"), coach);
+    const said = element("p", data.heard, "said");
+    said.dir = "auto";
+    turn.append(said, coach);
     $("turns").prepend(turn);
     progress();
     $("practise").classList.add("answered");  // shrink the stage so the correction shows on a phone
     partnerSays(data.reply, data.audio);
     $("finish").hidden = false;
     $("mic").hidden = data.done;
-    $("mic-hint").textContent = data.done ? "That was the last question." : "Your correction is below. Tap the mic to answer.";
+    say($("mic-hint"), data.done ? "That was the last question." : "Your correction is below. Tap the mic to answer.");
   } catch (error) {
     if (id !== run) return;
     fail(error.message);
-    $("mic-hint").textContent = "Tap the mic and try again";
+    say($("mic-hint"), "Tap the mic and try again");
   }
   $("mic").disabled = false;
 }
 
 function remember(title, score) {
   try {
-    const best = JSON.parse(localStorage.getItem("bolo") || "{}");
+    const best = JSON.parse(localStorage.getItem("best-scores") || "{}");
     const before = best[title];
     best[title] = Math.max(score, before ?? 0);
-    localStorage.setItem("bolo", JSON.stringify(best));
+    localStorage.setItem("best-scores", JSON.stringify(best));
     return before;
   } catch {
     return undefined;  // private mode: scores simply aren't kept
@@ -209,33 +247,37 @@ async function makeReport() {
   stopRecording(true);
   voice.pause();
   $("finish").disabled = true;
-  $("finish").textContent = "Writing your report…";
+  say($("finish"), "Writing your report…");
   try {
     const data = await api("/api/report", json(session));
     if (id !== run) return;
     const scores = ["clarity", "grammar", "politeness"];
+    const names = { clarity: "Clarity", grammar: "Grammar", politeness: "Politeness" };
     const overall = Math.round(scores.reduce((sum, name) => sum + data[name], 0) / scores.length);
     const before = remember(session.scene.title, overall);
     $("overall").textContent = `${overall}/100`;
-    $("best").textContent = before === undefined ? "Your first try at this scene." : `Your best before this: ${before}.`;
+    say($("best-label"), before === undefined ? "This was your first try." : "Your best score before this:");
+    $("best-score").textContent = before ?? "";
     $("summary").textContent = data.summary;
     $("scores").replaceChildren(...scores.flatMap((name) => {
       const label = element("dt");
-      label.append(element("span", name), element("span", data[name]));
+      const title = element("span");
+      say(title, names[name]);
+      label.append(title, element("span", data[name]));
       const bar = element("dd");
       const fill = element("i");
       fill.style.width = `${data[name]}%`;
       bar.append(fill);
       return [label, bar];
     }));
-    $("mistakes").replaceChildren(...data.mistakes.map((text) => element("li", text)));
+    $("mistakes").replaceChildren(...data.mistakes.map((text) => Object.assign(element("li", text), { dir: "auto" })));
     $("practise-next").textContent = data.practise;
     show("report", "report-title");
   } catch (error) {
     if (id === run) fail(error.message);
   }
   $("finish").disabled = false;
-  $("finish").textContent = "See my report";
+  say($("finish"), "See my report");
 }
 
 function goHome() {
@@ -247,15 +289,29 @@ function goHome() {
 
 for (const [code, name] of Object.entries(LANGUAGES)) {
   $("practice").append(new Option(name, code, code === "en-IN", code === "en-IN"));
-  $("help").append(new Option(name, code, code === "hi-IN", code === "hi-IN"));
+  $("help").append(new Option(name, code));
 }
+for (const [code, name] of Object.entries(SITE_LANGUAGES)) {
+  $("site-language").append(new Option(name, code));
+  const button = element("button", name);
+  button.type = "button";
+  button.lang = code.split("-")[0];
+  button.onclick = () => { setLanguage(code); $("welcome").close(); };
+  $("welcome-languages").append(button);
+}
+$("site-language").onchange = (event) => setLanguage(event.target.value);
+$("welcome").addEventListener("cancel", () => setLanguage("en-IN"));
 SCENES.forEach(([title, partner, goal, line], i) => {
   const button = element("button");
   button.type = "button";
   const [tone, on] = TONES[i % TONES.length];
   button.style.setProperty("--tone", tone);
   button.style.setProperty("--on", on);
-  button.append(element("q", line), element("span", title));
+  const quote = element("q");
+  const name = element("span");
+  say(quote, line);
+  say(name, title);
+  button.append(quote, name);
   button.onclick = () => startScene({ title, partner, goal });
   const item = element("li");
   item.append(button);
@@ -268,19 +324,28 @@ $("custom").onsubmit = async (event) => {
   const button = event.submitter || $("custom").querySelector("button");
   $("error").hidden = true;
   button.disabled = true;
-  button.textContent = "Setting…";
+  say(button, "Getting ready…");
   try {
-    const scene = await api("/api/scene", json({ description: $("describe").value.trim() }));
+    const scene = await api("/api/scene", json({ description: $("describe").value.trim(), help: $("help").value }));
     if (id === run) await startScene(scene);
   } catch (error) {
     if (id === run) fail(error.message);
   }
   button.disabled = false;
-  button.textContent = "Set the scene";
+  say(button, "Start this situation");
 };
 $("mic").onclick = () => (recorder ? stopRecording(false) : startRecording());
-$("mic").setAttribute("aria-label", "Start recording");
 $("replay").onclick = () => { voice.currentTime = 0; voice.play().catch(() => {}); };
 $("finish").onclick = makeReport;
 $("again").onclick = () => startScene(session.scene);
 $("other").onclick = $("home-btn").onclick = goHome;
+
+(async () => {
+  try {
+    strings = await (await fetch("/static/i18n.json")).json();
+  } catch { /* no translations: the page stays in English */ }
+  let saved = null;
+  try { saved = localStorage.getItem("language"); } catch { /* private mode */ }
+  setLanguage(saved ?? "en-IN", false);
+  if (!saved) $("welcome").showModal();
+})();

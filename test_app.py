@@ -16,7 +16,7 @@ def chat(**kw):
     if calls["broken"]:
         calls["broken"] -= 1
         return N(choices=[N(message=N(content='{"good": "cut off'))])
-    fields = ("title", "partner", "goal", "good", "fix", "better", "reply", "summary", "practise")
+    fields = ("title", "partner", "goal", "local_title", "local_partner", "local_goal", "good", "fix", "better", "reply", "summary", "practise")
     values = {"clarity": 130, "grammar": 50, "politeness": 80, "mistakes": ["a", "b", "c", "d"]}
     content = json.dumps({**{f: f for f in fields}, **values})
     return N(choices=[N(message=N(content=content))])
@@ -76,6 +76,22 @@ for bad, latin in (("x" * 500, ()), ("\u0928\u092e\u0938\u094d\u0924\u0947", ("r
 scores = client.post("/api/report", json={"scene": SCENE, "history": answered}).json()
 assert scores["clarity"] == 100 and len(scores["mistakes"]) == 3
 assert client.post("/api/report", json={"scene": SCENE}).status_code == 422
+
+# every piece of page text is listed and translated into every language
+import re
+from pathlib import Path
+
+from translate_ui import LANGUAGES, groups
+
+static = Path(__file__).parent / "static"
+read = lambda name: (static / name).read_text(encoding="utf-8")
+strings, translations = json.loads(read("strings.json")), json.loads(read("i18n.json"))
+assert set(re.findall(r'data-i18n(?:-placeholder|-label)?="([^"]+)"', read("index.html"))) <= set(strings)
+assert set(re.findall(r'say\([^\n]*?, "([^"]+)"', read("app.js"))) <= set(strings)
+assert set(re.findall(r'HTTPException\(\d+, "([^"]+)"', Path(main.__file__).read_text(encoding="utf-8"))) <= set(strings)
+for code in LANGUAGES:
+    assert all(translations[code].get(text) for text in strings), code
+assert [len(group) for group in groups(["a" * 1000, "b" * 1000, "c"])] == [1, 2]
 
 main.usage["*"] = main.TOTAL_DAILY
 assert client.post("/api/start", json={"scene": SCENE}).status_code == 429

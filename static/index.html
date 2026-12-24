@@ -3,77 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bolo: practise any conversation out loud</title>
+<title>Bolo</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Chettan+2:wght@600;800&family=Mukta:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header>
-  <button class="brand" id="home-btn" type="button">बोलो <span>Bolo</span></button>
+  <nav>
+    <button class="brand" id="home-btn" type="button">Bolo</button>
+    <label class="site-language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15 15 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4ZM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3a15 15 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6A15 15 0 0 0 8.1 8ZM12 20a13 13 0 0 1-1.9-4h3.8a13 13 0 0 1-1.9 4Zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4Zm.2 5.6a15 15 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6ZM16.3 14a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg>
+      <select id="site-language" aria-label="Website language" data-i18n-label="Website language"></select>
+    </label>
+  </nav>
 </header>
+
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <h2 id="welcome-title">Choose your language</h2>
+  <div id="welcome-languages"></div>
+</dialog>
 
 <p id="error" role="alert" hidden></p>
 
 <main>
   <section id="home">
-    <h1>Say it here first.</h1>
-    <p class="lead">Rehearse the conversation you are nervous about. Speak, hear a reply, and get corrected in your own language.</p>
+    <h1 data-i18n="Say it here first.">Say it here first.</h1>
+    <p class="lead" data-i18n="Practise a difficult conversation. Speak, hear a reply, and see corrections in your own language.">Practise a difficult conversation. Speak, hear a reply, and see corrections in your own language.</p>
 
     <form id="custom">
-      <label for="describe">Describe any situation</label>
+      <label for="describe" data-i18n="Describe any situation">Describe any situation</label>
       <div class="row">
-        <input id="describe" maxlength="500" minlength="5" required placeholder="My landlord won't return my deposit">
-        <button class="primary">Set the scene</button>
+        <input id="describe" dir="auto" maxlength="500" minlength="5" required placeholder="My landlord will not return my deposit" data-i18n-placeholder="My landlord will not return my deposit">
+        <button class="primary" data-i18n="Start this situation">Start this situation</button>
       </div>
     </form>
 
     <div class="options">
-      <label>I want to speak <select id="practice"></select></label>
-      <label>Explain mistakes in <select id="help"></select></label>
-      <label>Partner is
+      <label><span data-i18n="Language to practise">Language to practise</span> <select id="practice"></select></label>
+      <label><span data-i18n="Language for explanations">Language for explanations</span> <select id="help"></select></label>
+      <label><span data-i18n="Difficulty">Difficulty</span>
         <select id="level">
-          <option value="easy">patient</option>
-          <option value="medium" selected>realistic</option>
-          <option value="tough">tough</option>
+          <option value="easy" data-i18n="Easy">Easy</option>
+          <option value="medium" selected data-i18n="Medium">Medium</option>
+          <option value="tough" data-i18n="Hard">Hard</option>
         </select>
       </label>
     </div>
 
-    <h2>Or pick a scene</h2>
+    <h2 data-i18n="Or choose a situation">Or choose a situation</h2>
     <ul id="scenes"></ul>
   </section>
 
   <section id="practise" hidden>
     <div class="stage">
-      <h2 id="scene-title" tabindex="-1"></h2>
-      <p id="scene-goal"></p>
-      <ol id="rounds" aria-label="Progress"></ol>
-      <p class="partner" id="partner-name"></p>
-      <p id="line" aria-live="polite"></p>
-      <button id="replay" type="button" hidden>Hear it again</button>
-      <button id="mic" type="button" aria-describedby="mic-hint">
+      <h2 id="scene-title" tabindex="-1" dir="auto"></h2>
+      <p id="scene-goal" dir="auto"></p>
+      <ol id="rounds" aria-label="Progress" data-i18n-label="Progress"></ol>
+      <p class="partner"><span data-i18n="You are talking to:">You are talking to:</span> <bdi id="partner-name"></bdi></p>
+      <p id="line" aria-live="polite" dir="auto"></p>
+      <button id="replay" type="button" hidden data-i18n="Hear it again">Hear it again</button>
+      <button id="mic" type="button" aria-describedby="mic-hint" aria-label="Start recording" data-i18n-label="Start recording">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9Z"/></svg>
       </button>
       <p id="mic-hint" aria-live="polite"></p>
     </div>
     <div id="turns" aria-live="polite"></div>
-    <button class="primary" id="finish" type="button" hidden>See my report</button>
+    <button class="primary" id="finish" type="button" hidden data-i18n="See my report">See my report</button>
   </section>
 
   <section id="report" hidden>
-    <h2 id="report-title" tabindex="-1">Your report</h2>
+    <h2 id="report-title" tabindex="-1" data-i18n="Your report">Your report</h2>
     <p id="overall"></p>
-    <p id="best"></p>
-    <p id="summary"></p>
+    <p id="best"><span id="best-label"></span> <span id="best-score"></span></p>
+    <p id="summary" dir="auto"></p>
     <dl id="scores"></dl>
-    <h3>Fix these next</h3>
+    <h3 data-i18n="Fix these next">Fix these next</h3>
     <ul id="mistakes"></ul>
-    <h3>Practise this</h3>
-    <p id="practise-next"></p>
+    <h3 data-i18n="Practise this">Practise this</h3>
+    <p id="practise-next" dir="auto"></p>
     <div class="row">
-      <button class="primary" id="again" type="button">Try this scene again</button>
-      <button id="other" type="button">Pick another scene</button>
+      <button class="primary" id="again" type="button" data-i18n="Try this situation again">Try this situation again</button>
+      <button id="other" type="button" data-i18n="Choose another situation">Choose another situation</button>
     </div>
   </section>
 </main>

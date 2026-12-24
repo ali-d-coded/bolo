@@ -47,7 +47,7 @@ class Line(BaseModel):
 class Settings(BaseModel):
     scene: Scene
     practice: Language = "en-IN"
-    help: Language = "hi-IN"
+    help: Language = "en-IN"
     level: Literal["easy", "medium", "tough"] = "medium"
 
 
@@ -57,6 +57,7 @@ class Session(Settings):
 
 class Situation(BaseModel):
     description: str = Field(min_length=5, max_length=500)
+    help: Language = "en-IN"
 
 
 def obj(**fields):
@@ -65,7 +66,7 @@ def obj(**fields):
 
 TEXT = {"type": "string"}
 SCORE = {"type": "integer", "minimum": 0, "maximum": 100}
-SCENE_SCHEMA = obj(title=TEXT, partner=TEXT, goal=TEXT)
+SCENE_SCHEMA = obj(title=TEXT, partner=TEXT, goal=TEXT, local_title=TEXT, local_partner=TEXT, local_goal=TEXT)
 TURN_SCHEMA = obj(good=TEXT, fix=TEXT, better=TEXT, reply=TEXT)
 REPORT_SCHEMA = obj(
     summary=TEXT, clarity=SCORE, grammar=SCORE, politeness=SCORE,
@@ -206,12 +207,15 @@ def transcript_of(history):
 def make_scene(body: Situation, request: Request):
     spend(request)
     system = (
-        "Turn the learner's description into a speaking rehearsal. title: at most 6 words. "
-        "partner: the other person in that conversation, the one the learner must speak to (a landlord dispute means 'the landlord', not a lawyer or bank). goal: what the learner wants "
-        f"to achieve, starting with a verb and without 'I' or 'my', e.g. 'Get the landlord to return the full deposit'. Write all three in English. {SAFETY}"
+        "Turn the learner's description into a speaking rehearsal of exactly that situation. title: at most 6 words. "
+        "partner: the other person in that conversation, the one the learner must speak to. goal: what the learner "
+        "wants to achieve there, starting with a verb and without 'I' or 'my'. Write title, partner and goal in "
+        f"English. Then local_title, local_partner and local_goal: the same three written in {LANGUAGES[body.help]}, "
+        f"in its native script. {SAFETY}"
     )
     data = ask_json(sarvam(), system, body.description, SCENE_SCHEMA)
-    return {"title": data["title"][:80], "partner": data["partner"][:120], "goal": data["goal"][:300]}
+    limits = {"title": 80, "partner": 120, "goal": 300}
+    return {name: data[name][: limits[name.removeprefix("local_")]] for name in SCENE_SCHEMA["required"]}
 
 
 @app.post("/api/start")
