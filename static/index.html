@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolo: practise any conversation out loud</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <button class="brand" id="home-btn" type="button">बोलो <span>Bolo</span></button>
+</header>
+
+<p id="error" role="alert" hidden></p>
+
+<main>
+  <section id="home">
+    <h1>Say it here first.</h1>
+    <p class="lead">Rehearse the conversation you are nervous about. Speak, hear a reply, and get corrected in your own language.</p>
+
+    <form id="custom">
+      <label for="describe">Describe any situation</label>
+      <div class="row">
+        <input id="describe" maxlength="500" minlength="5" required placeholder="My landlord won't return my deposit">
+        <button class="primary">Set the scene</button>
+      </div>
+    </form>
+
+    <div class="options">
+      <label>I want to speak <select id="practice"></select></label>
+      <label>Explain mistakes in <select id="help"></select></label>
+      <label>Partner is
+        <select id="level">
+          <option value="easy">patient</option>
+          <option value="medium" selected>realistic</option>
+          <option value="tough">tough</option>
+        </select>
+      </label>
+    </div>
+
+    <h2>Or pick a scene</h2>
+    <ul id="scenes"></ul>
+  </section>
+
+  <section id="practise" hidden>
+    <div class="stage">
+      <h2 id="scene-title" tabindex="-1"></h2>
+      <p id="scene-goal"></p>
+      <ol id="rounds" aria-label="Progress"></ol>
+      <p class="partner" id="partner-name"></p>
+      <p id="line" aria-live="polite"></p>
+      <button id="replay" type="button" hidden>Hear it again</button>
+      <button id="mic" type="button" aria-describedby="mic-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9Z"/></svg>
+      </button>
+      <p id="mic-hint" aria-live="polite"></p>
+    </div>
+    <div id="turns" aria-live="polite"></div>
+    <button class="primary" id="finish" type="button" hidden>See my report</button>
+  </section>
+
+  <section id="report" hidden>
+    <h2 id="report-title" tabindex="-1">Your report</h2>
+    <p id="overall"></p>
+    <p id="best"></p>
+    <p id="summary"></p>
+    <dl id="scores"></dl>
+    <h3>Fix these next</h3>
+    <ul id="mistakes"></ul>
+    <h3>Practise this</h3>
+    <p id="practise-next"></p>
+    <div class="row">
+      <button class="primary" id="again" type="button">Try this scene again</button>
+      <button id="other" type="button">Pick another scene</button>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
