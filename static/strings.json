@@ -95,5 +95,12 @@
  "Chance you reached your goal:",
  "Reading your document…",
  "Use a PDF or photo up to 5 MB.",
- "I couldn't read that document. Try a clearer PDF or photo."
+ "I couldn't read that document. Try a clearer PDF or photo.",
+ "Hear it in my voice",
+ "This sends your recording to Sarvam to copy your voice. Bolo does not save it.",
+ "Copying your voice…",
+ "Answer with at least 3 seconds of speech to copy your voice.",
+ "Get a tough follow-up from a second person",
+ "A second person",
+ "Thinking of a harder question…"
 ]

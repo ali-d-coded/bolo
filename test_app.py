@@ -118,6 +118,18 @@ fake_sarvam, main.sarvam = main.sarvam, lambda: extra
 assert client.post("/api/document", files=pdf).json()["notes"] == "notes"
 assert client.post("/api/document", files={"file": ("a.exe", b"x", "application/octet-stream")}).status_code == 422
 assert client.post("/api/translate", json={"text": "hi", "source": "en-IN", "target": "ml-IN"}).json() == {"text": "translated"}
+# panel follow-up and own-voice playback
+asked = {}
+extra.chat = NS(completions_v2=lambda **kw: asked.update(kw) or NS(choices=[NS(message=NS(content="**Why?**"))]))
+extra.text_to_speech = NS(convert=lambda **kw: NS(audios=[kw["speaker"]]))
+extra.voice_cloning = NS(convert=lambda **kw: NS(audio_b64="mine", audio=None))
+said = {"scene": SCENE, "history": [{"who": "partner", "text": "Hi"}, {"who": "you", "text": "Hello"}]}
+assert client.post("/api/followup", json=said).json() == {"reply": "Why?", "audio": main.PANEL_VOICES["en-IN"]} and asked["model"] == "gemma4"
+assert client.post("/api/followup", json={"scene": SCENE, "history": []}).status_code == 422
+assert set(main.PANEL_VOICES) == set(main.LANGUAGES)
+wav = {"audio": ("me.wav", b"RIFF", "audio/wav")}
+assert client.post("/api/my-voice", files=wav, data={"text": "Hi", "language": "en-IN"}).json() == {"audio": "mine"}
+assert client.post("/api/my-voice", files=wav, data={"text": "x" * 601}).status_code == 422
 main.sarvam = fake_sarvam
 assert "Skills" in main.role(main.Settings(scene={**SCENE, "notes": "Skills: Python"}))
 

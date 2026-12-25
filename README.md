@@ -8,6 +8,8 @@ Rehearse a real conversation out loud before you have it. Your partner speaks, y
 - **Set up by speaking.** Tap the floating mic and say it all in one go, in your own language: "a job interview, practise in English, explain in Malayalam, make it tough, start".
 - **Practise from your document.** Upload a résumé or letter (PDF or photo) and the partner asks about it.
 - **Stuck on a line?** Show your partner's words in your own language.
+- **Panel practice.** A second person can join with a tough follow-up question.
+- **Hear it in your own voice.** The corrected sentence is spoken back in a copy of your voice.
 - **Did you get there?** The report estimates the chance you reached your goal.
 - **A partner that talks back.** It asks questions aloud and reacts to what you say. Choose Easy, Medium or Hard.
 - **Coaching after every answer.** What you did well, what to fix, and a better way to say it.
@@ -38,6 +40,8 @@ See [README-developer.md](README-developer.md) to run, test and deploy it.
 | Sarvam Translate `sarvam-translate:v1` | Shows the partner's line in your language |
 | Sarvam Prism `sarvam-prism` | Estimates whether you reached your goal |
 | Dictate | Writes down your spoken setup |
+| Token Factory `gemma4` | Plays the second panel member |
+| Content Studio voice cloning | Says the correction in your own voice |
 
 ## Limits
 
@@ -46,4 +50,5 @@ See [README-developer.md](README-developer.md) to run, test and deploy it.
 - This is practice only, not medical, legal or financial advice.
 - Recordings are sent to Sarvam for processing and the app does not store them. Your best scores stay in your browser.
 - Documents must be a PDF or photo of up to 5 MB. They are sent to Sarvam for reading and the app does not store them.
+- Voice copying happens only when you press **Hear it in my voice**. Your recording is sent to Sarvam and the app does not store it.
 - There is a daily usage limit.

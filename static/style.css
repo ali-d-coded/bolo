@@ -102,3 +102,8 @@ dd i { display: block; height: 100%; background: var(--peacock); }
 #document-hint:empty, #translated:empty { display: none; }
 #translated { font-size: 1.1rem; opacity: .85; }
 #translate { display: block; margin: 0 auto .6rem; }
+
+#followup { display: block; margin: .6rem auto; }
+.my-voice { display: grid; gap: .3rem; justify-items: start; }
+.my-voice audio { max-width: 100%; }
+.my-voice small { opacity: .75; }

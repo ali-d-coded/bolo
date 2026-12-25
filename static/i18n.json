@@ -96,7 +96,14 @@
   "Chance you reached your goal:": "लक्ष्य पूरा होने की संभावना:",
   "Reading your document…": "आपका दस्तावेज़ पढ़ा जा रहा है…",
   "Use a PDF or photo up to 5 MB.": "5 MB तक की PDF या फ़ोटो इस्तेमाल करें।",
-  "I couldn't read that document. Try a clearer PDF or photo.": "वह दस्तावेज़ पढ़ा नहीं जा सका। साफ़ PDF या फ़ोटो आज़माएँ।"
+  "I couldn't read that document. Try a clearer PDF or photo.": "वह दस्तावेज़ पढ़ा नहीं जा सका। साफ़ PDF या फ़ोटो आज़माएँ।",
+  "Hear it in my voice": "मेरी आवाज़ में सुनें",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "आपकी आवाज़ की नकल के लिए रिकॉर्डिंग Sarvam को भेजी जाती है। Bolo इसे सेव नहीं करता।",
+  "Copying your voice…": "आपकी आवाज़ बनाई जा रही है…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "आवाज़ की नकल के लिए कम से कम 3 सेकंड बोलकर जवाब दें।",
+  "Get a tough follow-up from a second person": "दूसरे व्यक्ति से कठिन सवाल लें",
+  "A second person": "दूसरा व्यक्ति",
+  "Thinking of a harder question…": "एक कठिन सवाल सोचा जा रहा है…"
  },
  "ml-IN": {
   "Website language": "വെബ്സൈറ്റ് ഭാഷ",
@@ -195,7 +202,14 @@
   "Chance you reached your goal:": "നിങ്ങൾ ലക്ഷ്യം നേടാനുള്ള സാധ്യത:",
   "Reading your document…": "നിങ്ങളുടെ രേഖ വായിക്കുന്നു…",
   "Use a PDF or photo up to 5 MB.": "5 MB വരെയുള്ള PDF അല്ലെങ്കിൽ ഫോട്ടോ ഉപയോഗിക്കുക.",
-  "I couldn't read that document. Try a clearer PDF or photo.": "ആ രേഖ വായിക്കാൻ കഴിഞ്ഞില്ല. കൂടുതൽ വ്യക്തമായ PDF അല്ലെങ്കിൽ ഫോട്ടോ ശ്രമിക്കുക."
+  "I couldn't read that document. Try a clearer PDF or photo.": "ആ രേഖ വായിക്കാൻ കഴിഞ്ഞില്ല. കൂടുതൽ വ്യക്തമായ PDF അല്ലെങ്കിൽ ഫോട്ടോ ശ്രമിക്കുക.",
+  "Hear it in my voice": "എന്റെ ശബ്ദത്തിൽ കേൾക്കുക",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "നിങ്ങളുടെ ശബ്ദം പകർത്താൻ റെക്കോർഡിംഗ് Sarvam-ലേക്ക് അയയ്ക്കുന്നു. Bolo അത് സൂക്ഷിക്കില്ല.",
+  "Copying your voice…": "നിങ്ങളുടെ ശബ്ദം പകർത്തുന്നു…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "ശബ്ദം പകർത്താൻ കുറഞ്ഞത് 3 സെക്കൻഡ് സംസാരിച്ച് ഉത്തരം നൽകുക.",
+  "Get a tough follow-up from a second person": "രണ്ടാമതൊരാളിൽ നിന്ന് കടുപ്പമുള്ള തുടർചോദ്യം",
+  "A second person": "രണ്ടാമത്തെ ആൾ",
+  "Thinking of a harder question…": "കൂടുതൽ കടുപ്പമുള്ള ചോദ്യം ആലോചിക്കുന്നു…"
  },
  "ta-IN": {
   "Website language": "வலைத்தள மொழி",
@@ -294,7 +308,14 @@
   "Chance you reached your goal:": "உங்கள் இலக்கை அடைந்த வாய்ப்பு:",
   "Reading your document…": "உங்கள் ஆவணம் படிக்கப்படுகிறது…",
   "Use a PDF or photo up to 5 MB.": "5 MB வரையிலான PDF அல்லது படத்தைப் பயன்படுத்தவும்.",
-  "I couldn't read that document. Try a clearer PDF or photo.": "அந்த ஆவணத்தைப் படிக்க முடியவில்லை. தெளிவான PDF அல்லது படத்தை முயற்சிக்கவும்."
+  "I couldn't read that document. Try a clearer PDF or photo.": "அந்த ஆவணத்தைப் படிக்க முடியவில்லை. தெளிவான PDF அல்லது படத்தை முயற்சிக்கவும்.",
+  "Hear it in my voice": "என் குரலில் கேட்க",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "உங்கள் குரலை நகலெடுக்க பதிவு Sarvam-க்கு அனுப்பப்படும். Bolo அதைச் சேமிக்காது.",
+  "Copying your voice…": "உங்கள் குரல் நகலெடுக்கப்படுகிறது…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "குரலை நகலெடுக்க குறைந்தது 3 வினாடிகள் பேசிப் பதிலளிக்கவும்.",
+  "Get a tough follow-up from a second person": "இரண்டாவது நபரிடமிருந்து கடினமான கேள்வி",
+  "A second person": "இரண்டாவது நபர்",
+  "Thinking of a harder question…": "கடினமான கேள்வி யோசிக்கப்படுகிறது…"
  },
  "te-IN": {
   "Website language": "వెబ్‌సైట్ భాష",
@@ -393,7 +414,14 @@
   "Chance you reached your goal:": "మీరు లక్ష్యం చేరుకున్న అవకాశం:",
   "Reading your document…": "మీ పత్రాన్ని చదువుతున్నాం…",
   "Use a PDF or photo up to 5 MB.": "5 MB వరకు PDF లేదా ఫోటో వాడండి.",
-  "I couldn't read that document. Try a clearer PDF or photo.": "ఆ పత్రాన్ని చదవలేకపోయాం. స్పష్టమైన PDF లేదా ఫోటో ప్రయత్నించండి."
+  "I couldn't read that document. Try a clearer PDF or photo.": "ఆ పత్రాన్ని చదవలేకపోయాం. స్పష్టమైన PDF లేదా ఫోటో ప్రయత్నించండి.",
+  "Hear it in my voice": "నా గొంతులో వినండి",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "మీ గొంతును అనుకరించడానికి రికార్డింగ్ Sarvamకు పంపబడుతుంది. Bolo దాన్ని దాచదు.",
+  "Copying your voice…": "మీ గొంతును తయారు చేస్తున్నాం…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "గొంతు అనుకరణ కోసం కనీసం 3 సెకన్లు మాట్లాడి జవాబివ్వండి.",
+  "Get a tough follow-up from a second person": "రెండో వ్యక్తి నుంచి కఠినమైన ప్రశ్న",
+  "A second person": "రెండో వ్యక్తి",
+  "Thinking of a harder question…": "కఠినమైన ప్రశ్న ఆలోచిస్తున్నాం…"
  },
  "kn-IN": {
   "Website language": "ವೆಬ್‌ಸೈಟ್ ಭಾಷೆ",
@@ -492,7 +520,14 @@
   "Chance you reached your goal:": "ನೀವು ಗುರಿ ತಲುಪಿದ ಸಾಧ್ಯತೆ:",
   "Reading your document…": "ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಓದಲಾಗುತ್ತಿದೆ…",
   "Use a PDF or photo up to 5 MB.": "5 MB ವರೆಗಿನ PDF ಅಥವಾ ಫೋಟೋ ಬಳಸಿ.",
-  "I couldn't read that document. Try a clearer PDF or photo.": "ಆ ದಾಖಲೆಯನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಸ್ಪಷ್ಟವಾದ PDF ಅಥವಾ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ."
+  "I couldn't read that document. Try a clearer PDF or photo.": "ಆ ದಾಖಲೆಯನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಸ್ಪಷ್ಟವಾದ PDF ಅಥವಾ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.",
+  "Hear it in my voice": "ನನ್ನ ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ನಕಲಿಸಲು ರೆಕಾರ್ಡಿಂಗ್ Sarvamಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. Bolo ಅದನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.",
+  "Copying your voice…": "ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ನಕಲಿಸಲಾಗುತ್ತಿದೆ…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "ಧ್ವನಿ ನಕಲಿಗಾಗಿ ಕನಿಷ್ಠ 3 ಸೆಕೆಂಡು ಮಾತನಾಡಿ ಉತ್ತರಿಸಿ.",
+  "Get a tough follow-up from a second person": "ಎರಡನೇ ವ್ಯಕ್ತಿಯಿಂದ ಕಠಿಣ ಪ್ರಶ್ನೆ",
+  "A second person": "ಎರಡನೇ ವ್ಯಕ್ತಿ",
+  "Thinking of a harder question…": "ಕಠಿಣ ಪ್ರಶ್ನೆ ಯೋಚಿಸಲಾಗುತ್ತಿದೆ…"
  },
  "bn-IN": {
   "Website language": "ওয়েবসাইট ভাষা",
@@ -591,7 +626,14 @@
   "Chance you reached your goal:": "আপনার লক্ষ্য পূরণের সম্ভাবনা:",
   "Reading your document…": "আপনার নথি পড়া হচ্ছে…",
   "Use a PDF or photo up to 5 MB.": "5 MB পর্যন্ত PDF বা ছবি ব্যবহার করুন।",
-  "I couldn't read that document. Try a clearer PDF or photo.": "নথিটি পড়া গেল না। আরও স্পষ্ট PDF বা ছবি দিন।"
+  "I couldn't read that document. Try a clearer PDF or photo.": "নথিটি পড়া গেল না। আরও স্পষ্ট PDF বা ছবি দিন।",
+  "Hear it in my voice": "আমার গলায় শুনুন",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "আপনার গলা নকল করতে রেকর্ডিং Sarvam-এ পাঠানো হয়। Bolo তা জমা রাখে না।",
+  "Copying your voice…": "আপনার গলা তৈরি হচ্ছে…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "গলা নকল করতে অন্তত ৩ সেকেন্ড কথা বলে উত্তর দিন।",
+  "Get a tough follow-up from a second person": "দ্বিতীয় ব্যক্তির কাছ থেকে কঠিন প্রশ্ন",
+  "A second person": "দ্বিতীয় ব্যক্তি",
+  "Thinking of a harder question…": "আরও কঠিন প্রশ্ন ভাবা হচ্ছে…"
  },
  "mr-IN": {
   "Website language": "वेबसाइटची भाषा",
@@ -690,7 +732,14 @@
   "Chance you reached your goal:": "तुम्ही ध्येय गाठल्याची शक्यता:",
   "Reading your document…": "तुमचा दस्तऐवज वाचत आहोत…",
   "Use a PDF or photo up to 5 MB.": "5 MB पर्यंतची PDF किंवा फोटो वापरा.",
-  "I couldn't read that document. Try a clearer PDF or photo.": "तो दस्तऐवज वाचता आला नाही. अधिक स्पष्ट PDF किंवा फोटो वापरून पहा."
+  "I couldn't read that document. Try a clearer PDF or photo.": "तो दस्तऐवज वाचता आला नाही. अधिक स्पष्ट PDF किंवा फोटो वापरून पहा.",
+  "Hear it in my voice": "माझ्या आवाजात ऐका",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "तुमच्या आवाजाची नक्कल करण्यासाठी रेकॉर्डिंग Sarvam ला पाठवले जाते. Bolo ते साठवत नाही.",
+  "Copying your voice…": "तुमचा आवाज तयार होत आहे…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "आवाजाच्या नकलेसाठी किमान 3 सेकंद बोलून उत्तर द्या.",
+  "Get a tough follow-up from a second person": "दुसऱ्या व्यक्तीकडून कठीण प्रश्न घ्या",
+  "A second person": "दुसरी व्यक्ती",
+  "Thinking of a harder question…": "कठीण प्रश्न विचारात आहे…"
  },
  "gu-IN": {
   "Website language": "વેબસાઇટની ભાષા",
@@ -789,7 +838,14 @@
   "Chance you reached your goal:": "તમે લક્ષ્ય પૂરું કર્યાની શક્યતા:",
   "Reading your document…": "તમારો દસ્તાવેજ વાંચી રહ્યા છીએ…",
   "Use a PDF or photo up to 5 MB.": "5 MB સુધીની PDF અથવા ફોટો વાપરો.",
-  "I couldn't read that document. Try a clearer PDF or photo.": "તે દસ્તાવેજ વાંચી શકાયો નહીં. વધુ સ્પષ્ટ PDF અથવા ફોટો અજમાવો."
+  "I couldn't read that document. Try a clearer PDF or photo.": "તે દસ્તાવેજ વાંચી શકાયો નહીં. વધુ સ્પષ્ટ PDF અથવા ફોટો અજમાવો.",
+  "Hear it in my voice": "મારા અવાજમાં સાંભળો",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "તમારા અવાજની નકલ કરવા રેકોર્ડિંગ Sarvam ને મોકલાય છે. Bolo તેને સાચવતું નથી.",
+  "Copying your voice…": "તમારો અવાજ તૈયાર થાય છે…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "અવાજની નકલ માટે ઓછામાં ઓછું 3 સેકન્ડ બોલીને જવાબ આપો.",
+  "Get a tough follow-up from a second person": "બીજી વ્યક્તિ પાસેથી અઘરો પ્રશ્ન",
+  "A second person": "બીજી વ્યક્તિ",
+  "Thinking of a harder question…": "અઘરો પ્રશ્ન વિચારાય છે…"
  },
  "pa-IN": {
   "Website language": "ਵੈੱਬਸਾਈਟ ਦੀ ਭਾਸ਼ਾ",
@@ -888,7 +944,14 @@
   "Chance you reached your goal:": "ਤੁਹਾਡਾ ਟੀਚਾ ਪੂਰਾ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ:",
   "Reading your document…": "ਤੁਹਾਡਾ ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
   "Use a PDF or photo up to 5 MB.": "5 MB ਤੱਕ ਦੀ PDF ਜਾਂ ਫੋਟੋ ਵਰਤੋ।",
-  "I couldn't read that document. Try a clearer PDF or photo.": "ਉਹ ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਸਾਫ਼ PDF ਜਾਂ ਫੋਟੋ ਅਜ਼ਮਾਓ।"
+  "I couldn't read that document. Try a clearer PDF or photo.": "ਉਹ ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਸਾਫ਼ PDF ਜਾਂ ਫੋਟੋ ਅਜ਼ਮਾਓ।",
+  "Hear it in my voice": "ਮੇਰੀ ਆਵਾਜ਼ ਵਿੱਚ ਸੁਣੋ",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "ਤੁਹਾਡੀ ਆਵਾਜ਼ ਦੀ ਨਕਲ ਲਈ ਰਿਕਾਰਡਿੰਗ Sarvam ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ। Bolo ਇਸਨੂੰ ਸੰਭਾਲਦਾ ਨਹੀਂ।",
+  "Copying your voice…": "ਤੁਹਾਡੀ ਆਵਾਜ਼ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "ਆਵਾਜ਼ ਦੀ ਨਕਲ ਲਈ ਘੱਟੋ-ਘੱਟ 3 ਸਕਿੰਟ ਬੋਲ ਕੇ ਜਵਾਬ ਦਿਓ।",
+  "Get a tough follow-up from a second person": "ਦੂਜੇ ਵਿਅਕਤੀ ਤੋਂ ਔਖਾ ਸਵਾਲ",
+  "A second person": "ਦੂਜਾ ਵਿਅਕਤੀ",
+  "Thinking of a harder question…": "ਔਖਾ ਸਵਾਲ ਸੋਚਿਆ ਜਾ ਰਿਹਾ ਹੈ…"
  },
  "od-IN": {
   "Website language": "ୱେବସାଇଟ୍ ଭାଷା",
@@ -987,7 +1050,14 @@
   "Chance you reached your goal:": "ଆପଣ ଲକ୍ଷ୍ୟ ହାସଲ କରିବାର ସମ୍ଭାବନା:",
   "Reading your document…": "ଆପଣଙ୍କ ଦଲିଲ ପଢ଼ାଯାଉଛି…",
   "Use a PDF or photo up to 5 MB.": "5 MB ପର୍ଯ୍ୟନ୍ତ PDF କିମ୍ବା ଫଟୋ ବ୍ୟବହାର କରନ୍ତୁ।",
-  "I couldn't read that document. Try a clearer PDF or photo.": "ସେହି ଦଲିଲ ପଢ଼ି ହେଲା ନାହିଁ। ଅଧିକ ସ୍ପଷ୍ଟ PDF କିମ୍ବା ଫଟୋ ଚେଷ୍ଟା କରନ୍ତୁ।"
+  "I couldn't read that document. Try a clearer PDF or photo.": "ସେହି ଦଲିଲ ପଢ଼ି ହେଲା ନାହିଁ। ଅଧିକ ସ୍ପଷ୍ଟ PDF କିମ୍ବା ଫଟୋ ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "Hear it in my voice": "ମୋ ସ୍ୱରରେ ଶୁଣନ୍ତୁ",
+  "This sends your recording to Sarvam to copy your voice. Bolo does not save it.": "ଆପଣଙ୍କ ସ୍ୱର ନକଲ କରିବାକୁ ରେକର୍ଡିଂ Sarvamକୁ ପଠାଯାଏ। Bolo ଏହାକୁ ସଞ୍ଚୟ କରେ ନାହିଁ।",
+  "Copying your voice…": "ଆପଣଙ୍କ ସ୍ୱର ତିଆରି ହେଉଛି…",
+  "Answer with at least 3 seconds of speech to copy your voice.": "ସ୍ୱର ନକଲ ପାଇଁ ଅତିକମରେ 3 ସେକେଣ୍ଡ କହି ଉତ୍ତର ଦିଅନ୍ତୁ।",
+  "Get a tough follow-up from a second person": "ଦ୍ୱିତୀୟ ବ୍ୟକ୍ତିଙ୍କଠାରୁ କଠିନ ପ୍ରଶ୍ନ",
+  "A second person": "ଦ୍ୱିତୀୟ ବ୍ୟକ୍ତି",
+  "Thinking of a harder question…": "ଏକ କଠିନ ପ୍ରଶ୍ନ ଚିନ୍ତା କରାଯାଉଛି…"
  },
  "as-IN": {
   "Website language": "ৱেবছাইটৰ ভাষা",

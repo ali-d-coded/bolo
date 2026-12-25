@@ -114,6 +114,7 @@ async function startScene(scene) {
   $("turns").replaceChildren();
   $("rounds").replaceChildren();
   $("finish").hidden = true;
+  $("followup").hidden = true;
   $("practise").classList.remove("answered");
   $("mic").hidden = false;
   $("mic").disabled = true;
@@ -162,6 +163,8 @@ async function startRecording(button = $("mic"), hint = $("mic-hint"), send = se
     return stream.getTracks().forEach((track) => track.stop());
   }
   voice.pause();
+  document.querySelectorAll("audio").forEach((player) => player.pause());
+  $("followup").hidden = true;
 
   const context = new AudioContext();
   const meter = context.createAnalyser();
@@ -203,6 +206,66 @@ function recording(blob) {
   const form = new FormData();
   form.append("audio", blob, blob.type.includes("mp4") ? "answer.mp4" : "answer.webm");
   return form;
+}
+
+// voice cloning takes a WAV of at most 15 seconds, whatever format the browser recorded
+async function voiceSample(blob) {
+  const context = new AudioContext();
+  const decoded = await context.decodeAudioData(await blob.arrayBuffer()).finally(() => context.close());
+  if (decoded.duration < 3) return null;
+  const rate = 16000;
+  const offline = new OfflineAudioContext(1, Math.floor(Math.min(decoded.duration, 14.5) * rate), rate);
+  const source = offline.createBufferSource();
+  source.buffer = decoded;
+  source.connect(offline.destination);
+  source.start();
+  const samples = (await offline.startRendering()).getChannelData(0);
+  const view = new DataView(new ArrayBuffer(44 + samples.length * 2));
+  const text = (at, value) => [...value].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  text(0, "RIFF");
+  view.setUint32(4, 36 + samples.length * 2, true);
+  text(8, "WAVEfmt ");
+  [[16, 16, 4], [20, 1, 2], [22, 1, 2], [24, rate, 4], [28, rate * 2, 4], [32, 2, 2], [34, 16, 2]].forEach(
+    ([at, value, size]) => (size === 4 ? view.setUint32(at, value, true) : view.setUint16(at, value, true)));
+  text(36, "data");
+  view.setUint32(40, samples.length * 2, true);
+  samples.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+  return new Blob([view], { type: "audio/wav" });
+}
+
+function myVoiceButton(blob, sentence, language) {
+  const box = element("div", undefined, "my-voice");
+  const button = element("button");
+  button.type = "button";
+  say(button, "Hear it in my voice");
+  const note = element("small");
+  say(note, "This sends your recording to Sarvam to copy your voice. Bolo does not save it.");
+  button.onclick = async () => {
+    button.disabled = true;
+    say(button, "Copying your voice…");
+    $("error").hidden = true;
+    try {
+      const sample = await voiceSample(blob);
+      if (!sample) throw new Error("Answer with at least 3 seconds of speech to copy your voice.");
+      const form = new FormData();
+      form.append("audio", sample, "me.wav");
+      form.append("text", sentence.slice(0, 600));
+      form.append("language", language);
+      const data = await api("/api/my-voice", { method: "POST", body: form });
+      const player = element("audio");
+      player.controls = true;
+      player.src = `data:audio/wav;base64,${data.audio}`;
+      button.replaceWith(player);
+      voice.pause();
+      if (!recorder) player.play().catch(() => {});  // autoplay blocked: the controls still work
+    } catch (error) {
+      fail(error.message);
+      button.disabled = false;
+      say(button, "Hear it in my voice");
+    }
+  };
+  box.append(button, note);
+  return box;
 }
 
 // one spoken request fills in the choices; they stay on screen so a mishearing can be fixed
@@ -254,11 +317,14 @@ async function sendAnswer(blob) {
     }
     const said = element("p", data.heard, "said");
     said.dir = "auto";
+    coach.append(myVoiceButton(blob, data.better, session.practice));
     turn.append(said, coach);
     $("turns").prepend(turn);
     progress();
     $("practise").classList.add("answered");  // shrink the stage so the correction shows on a phone
+    say($("partner-name"), session.scene.local_partner ?? session.scene.partner.split(",")[0]);
     partnerSays(data.reply, data.audio);
+    $("followup").hidden = data.done;
     $("finish").hidden = false;
     $("mic").hidden = data.done;
     say($("mic-hint"), data.done ? "That was the last question." : "Your correction is below. Tap the mic to answer.");
@@ -417,6 +483,29 @@ $("document").onchange = async () => {
   }
   say($("document-hint"), "");
   $("document").disabled = false;
+};
+
+$("followup").onclick = async () => {
+  const id = run;
+  const last = session.history.at(-1);
+  $("followup").disabled = true;
+  $("mic").disabled = true;
+  $("error").hidden = true;
+  say($("mic-hint"), "Thinking of a harder question…");
+  try {
+    const data = await api("/api/followup", json(session));
+    if (id !== run) return;
+    last.text = `${last.text}\n${data.reply}`.slice(-1500);  // same turn: the next answer replies to this
+    say($("partner-name"), "A second person");
+    partnerSays(data.reply, data.audio);
+    $("followup").hidden = true;
+  } catch (error) {
+    if (id !== run) return;
+    fail(error.message);
+  }
+  $("followup").disabled = false;
+  $("mic").disabled = false;
+  say($("mic-hint"), "Tap the mic and answer");
 };
 
 $("mic").onclick = () => (recorder ? stopRecording(false) : startRecording());
