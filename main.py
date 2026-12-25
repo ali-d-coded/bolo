@@ -278,9 +278,12 @@ def coach(settings: Settings):
         f"good: one specific thing they did well, written in {explain}.\n"
         f"fix: the biggest grammar, word-choice or politeness mistake. Explain it in {explain}, quoting their wrong "
         f"words and the corrected {practice} words; the two quotes must differ. If there is no real mistake, say so "
-        f"and do not invent one. If the answer is off the topic, say that. If they answered in another language, "
+        f"and do not invent one. If the answer is off the topic, say that, without writing an example answer for them. "
+        f"If they answered in another language, "
         f"ask them to answer in {practice}.\n"
-        f"better: their answer said naturally, written only in {practice}. Keep their meaning and add no new facts. "
+        f"better: only their own sentences, reworded naturally, written only in {practice}. Every claim in it must "
+        f"already be in what they said: never add an event, role, project, number, skill or achievement, even to "
+        f"answer the question better. If their answer is already natural, repeat it. "
         f"{SAFETY}"
     )
 
