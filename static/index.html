@@ -35,8 +35,12 @@
       <label for="describe" data-i18n="Describe any situation">Describe any situation</label>
       <div class="row">
         <input id="describe" dir="auto" maxlength="500" minlength="5" required placeholder="My landlord will not return my deposit" data-i18n-placeholder="My landlord will not return my deposit">
+        <button id="dictate" type="button" aria-label="Speak your situation" data-i18n-label="Speak your situation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9Z"/></svg>
+        </button>
         <button class="primary" data-i18n="Start this situation">Start this situation</button>
       </div>
+      <p id="dictate-hint" aria-live="polite"></p>
     </form>
 
     <div class="options">

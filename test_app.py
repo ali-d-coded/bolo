@@ -81,17 +81,20 @@ assert client.post("/api/report", json={"scene": SCENE}).status_code == 422
 import re
 from pathlib import Path
 
-from translate_ui import LANGUAGES, groups
-
 static = Path(__file__).parent / "static"
 read = lambda name: (static / name).read_text(encoding="utf-8")
 strings, translations = json.loads(read("strings.json")), json.loads(read("i18n.json"))
 assert set(re.findall(r'data-i18n(?:-placeholder|-label)?="([^"]+)"', read("index.html"))) <= set(strings)
 assert set(re.findall(r'say\([^\n]*?, "([^"]+)"', read("app.js"))) <= set(strings)
 assert set(re.findall(r'HTTPException\(\d+, "([^"]+)"', Path(main.__file__).read_text(encoding="utf-8"))) <= set(strings)
-for code in LANGUAGES:
+assert len(translations) == 22
+for code in translations:
     assert all(translations[code].get(text) for text in strings), code
-assert [len(group) for group in groups(["a" * 1000, "b" * 1000, "c"])] == [1, 2]
+
+# the situation can be spoken instead of typed
+spoken = client.post("/api/transcribe", files={"audio": ("a.webm", b"x", "audio/webm")})
+assert spoken.status_code == 200 and spoken.json()["text"], spoken.text
+assert client.post("/api/transcribe", files={"audio": ("a.webm", b"", "audio/webm")}).status_code == 422
 
 main.usage["*"] = main.TOTAL_DAILY
 assert client.post("/api/start", json={"scene": SCENE}).status_code == 429

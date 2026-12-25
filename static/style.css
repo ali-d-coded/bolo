@@ -87,3 +87,9 @@ dd i { display: block; height: 100%; background: var(--peacock); }
 #error { max-width: 54rem; margin: .5rem auto; background: #ffe3ec; color: #7a0f37; border-radius: .8rem; padding: .7rem 1rem; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+#dictate { flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0; border-radius: 50%; background: var(--card); }
+#dictate svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+#dictate.recording { border-color: var(--rani); background: var(--rani); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * .7rem) rgb(200 36 95 / .3); }
+#dictate-hint { margin: .4rem 0 0; }
+#dictate-hint:empty { display: none; }

@@ -85,7 +85,9 @@
   "That recording is too long. Keep it under 30 seconds.": "वह रिकॉर्डिंग बहुत लंबी है। इसे 30 सेकंड से कम रखें।",
   "The recording is empty. Check your microphone.": "रिकॉर्डिंग खाली है। अपना माइक्रोफ़ोन जांचें।",
   "I couldn't hear that. Move closer to the mic and try again.": "मुझे वह सुनाई नहीं दिया। माइक के करीब जाएं और फिर से प्रयास करें।",
-  "Answer at least one question first.": "पहले कम से कम एक प्रश्न का उत्तर दें।"
+  "Answer at least one question first.": "पहले कम से कम एक प्रश्न का उत्तर दें।",
+  "Speak your situation": "अपनी स्थिति बताओ",
+  "Writing down what you said…": "जो तुमने कहा उसे लिखो..."
  },
  "ml-IN": {
   "Website language": "വെബ്സൈറ്റ് ഭാഷ",
@@ -173,7 +175,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ആ റെക്കോർഡിംഗ് വളരെ വലുതാണ്. 30 സെക്കൻഡിനുള്ളിൽ ഒതുക്കുക.",
   "The recording is empty. Check your microphone.": "റെക്കോർഡിംഗ് ശൂന്യമാണ്. നിങ്ങളുടെ മൈക്രോഫോൺ പരിശോധിക്കുക.",
   "I couldn't hear that. Move closer to the mic and try again.": "എനിക്കത് കേൾക്കാൻ കഴിഞ്ഞില്ല. മൈക്കിന് അടുത്തേക്ക് നീങ്ങി വീണ്ടും ശ്രമിക്കുക.",
-  "Answer at least one question first.": "ആദ്യം കുറഞ്ഞത് ഒരു ചോദ്യമെങ്കിലും ഉത്തരം നൽകുക."
+  "Answer at least one question first.": "ആദ്യം കുറഞ്ഞത് ഒരു ചോദ്യമെങ്കിലും ഉത്തരം നൽകുക.",
+  "Speak your situation": "നിങ്ങളുടെ സാഹചര്യം പറയുക",
+  "Writing down what you said…": "നിങ്ങൾ പറഞ്ഞത് എഴുതി വെക്കുക..."
  },
  "ta-IN": {
   "Website language": "வலைத்தள மொழி",
@@ -261,7 +265,9 @@
   "That recording is too long. Keep it under 30 seconds.": "அந்தப் பதிவு ரொம்ப நீளமா இருக்கு. அதை 30 வினாடிகளுக்குள் வையுங்கள்.",
   "The recording is empty. Check your microphone.": "பதிவு காலியாக உள்ளது. உங்கள் ஒலிவாங்கியைச் சரிபார்க்கவும்.",
   "I couldn't hear that. Move closer to the mic and try again.": "எனக்கு அது கேட்கவில்லை. மைக்கு அருகில் நகர்ந்து மீண்டும் முயற்சிக்கவும்.",
-  "Answer at least one question first.": "குறைந்தது ஒரு கேள்விகளுக்காவது முதலில் பதில் அளியுங்கள்."
+  "Answer at least one question first.": "குறைந்தது ஒரு கேள்விகளுக்காவது முதலில் பதில் அளியுங்கள்.",
+  "Speak your situation": "உன் சூழ்நிலையைச் சொல்",
+  "Writing down what you said…": "நீ சொன்னதை எழுது..."
  },
  "te-IN": {
   "Website language": "వెబ్‌సైట్ భాష",
@@ -349,7 +355,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ఆ రికార్డింగ్ చాలా ఎక్కువసేపు ఉంది. దానిని 30 సెకన్ల లోపు ఉంచండి.",
   "The recording is empty. Check your microphone.": "రికార్డింగ్ ఖాళీగా ఉంది. మీ మైక్రోఫోన్‌ను తనిఖీ చేయండి.",
   "I couldn't hear that. Move closer to the mic and try again.": "నాకు అది వినబడలేదు. మైక్ దగ్గరకు జరిగి మళ్ళీ ప్రయత్నించండి.",
-  "Answer at least one question first.": "కనీసం ఒక ప్రశ్నకు ముందు సమాధానం ఇవ్వండి."
+  "Answer at least one question first.": "కనీసం ఒక ప్రశ్నకు ముందు సమాధానం ఇవ్వండి.",
+  "Speak your situation": "నీ పరిస్థితిని చెప్పు",
+  "Writing down what you said…": "నువ్వు చెప్పినది రాసి పెట్టు..."
  },
  "kn-IN": {
   "Website language": "ವೆಬ್‌ಸೈಟ್ ಭಾಷೆ",
@@ -437,7 +445,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ಆ ರೆಕಾರ್ಡಿಂಗ್ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ಅದನ್ನು 30 ಸೆಕೆಂಡುಗಳಿಗಿಂತ ಕಡಿಮೆ ಇರಿಸಿ.",
   "The recording is empty. Check your microphone.": "ರೆಕಾರ್ಡಿಂಗ್ ಖಾಲಿಯಾಗಿದೆ. ನಿಮ್ಮ ಮೈಕ್ರೊಫೋನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.",
   "I couldn't hear that. Move closer to the mic and try again.": "ನನಗೆ ಅದು ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್‌ಗೆ ಹತ್ತಿರವಾಗಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-  "Answer at least one question first.": "ಮೊದಲು ಕನಿಷ್ಠ ಒಂದು ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ."
+  "Answer at least one question first.": "ಮೊದಲು ಕನಿಷ್ಠ ಒಂದು ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.",
+  "Speak your situation": "ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಹೇಳಿ",
+  "Writing down what you said…": "ನೀವು ಹೇಳಿದ್ದನ್ನು ಬರೆದುಕೊಳ್ಳಿ..."
  },
  "bn-IN": {
   "Website language": "ওয়েবসাইট ভাষা",
@@ -525,7 +535,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ঐ রেকর্ডিংটি অনেক দীর্ঘ। এটিকে 30 সেকেন্ডের নিচে রাখুন।",
   "The recording is empty. Check your microphone.": "রেকর্ডিংটি খালি। আপনার মাইক্রোফোনটি পরীক্ষা করুন।",
   "I couldn't hear that. Move closer to the mic and try again.": "আমি সেটা শুনতে পাইনি। মাইকের কাছে সরে যান এবং আবার চেষ্টা করুন।",
-  "Answer at least one question first.": "প্রথমে অন্তত একটি প্রশ্নের উত্তর দিন।"
+  "Answer at least one question first.": "প্রথমে অন্তত একটি প্রশ্নের উত্তর দিন।",
+  "Speak your situation": "আপনার পরিস্থিতি বলুন",
+  "Writing down what you said…": "আপনি যা বলেছেন তা লিখে রাখুন..."
  },
  "mr-IN": {
   "Website language": "वेबसाइटची भाषा",
@@ -613,7 +625,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ते रेकॉर्डिंग खूप लांब आहे. ते 30 सेकंदांपेक्षा कमी ठेवा.",
   "The recording is empty. Check your microphone.": "रेकॉर्डिंग रिकामे आहे. तुमचा माइक तपासा.",
   "I couldn't hear that. Move closer to the mic and try again.": "मला ते ऐकू आले नाही. माइकच्या जवळ जा आणि पुन्हा प्रयत्न करा.",
-  "Answer at least one question first.": "किमान एका प्रश्नाचे उत्तर आधी द्या."
+  "Answer at least one question first.": "किमान एका प्रश्नाचे उत्तर आधी द्या.",
+  "Speak your situation": "तुमची परिस्थिती सांगा",
+  "Writing down what you said…": "तुम्ही जे बोललात ते लिहून ठेवा..."
  },
  "gu-IN": {
   "Website language": "વેબસાઇટની ભાષા",
@@ -701,7 +715,9 @@
   "That recording is too long. Keep it under 30 seconds.": "તે રેકોર્ડિંગ ખૂબ લાંબુ છે. તેને 30 સેકન્ડથી ઓછું રાખો.",
   "The recording is empty. Check your microphone.": "રેકોર્ડિંગ ખાલી છે. તમારું માઇક્રોફોન તપાસો.",
   "I couldn't hear that. Move closer to the mic and try again.": "હું તે સાંભળી શક્યો નહીં. માઇકની નજીક જાઓ અને ફરી પ્રયાસ કરો.",
-  "Answer at least one question first.": "ઓછામાં ઓછો એક પ્રશ્ન પહેલાં જવાબ આપો."
+  "Answer at least one question first.": "ઓછામાં ઓછો એક પ્રશ્ન પહેલાં જવાબ આપો.",
+  "Speak your situation": "તમારી પરિસ્થિતિ જણાવો",
+  "Writing down what you said…": "તમે જે કહ્યું તે લખો..."
  },
  "pa-IN": {
   "Website language": "ਵੈੱਬਸਾਈਟ ਦੀ ਭਾਸ਼ਾ",
@@ -789,7 +805,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ਉਹ ਰਿਕਾਰਡਿੰਗ ਬਹੁਤ ਲੰਬੀ ਹੈ। ਇਸਨੂੰ 30 ਸਕਿੰਟਾਂ ਤੋਂ ਘੱਟ ਰੱਖੋ।",
   "The recording is empty. Check your microphone.": "ਰਿਕਾਰਡਿੰਗ ਖਾਲੀ ਹੈ। ਆਪਣਾ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚੈੱਕ ਕਰੋ।",
   "I couldn't hear that. Move closer to the mic and try again.": "ਮੈਨੂੰ ਉਹ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤਾ। ਮਾਈਕ ਦੇ ਨੇੜੇ ਜਾਓ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "Answer at least one question first.": "ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਵਾਲ ਦਾ ਜਵਾਬ ਪਹਿਲਾਂ ਦਿਓ।"
+  "Answer at least one question first.": "ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਵਾਲ ਦਾ ਜਵਾਬ ਪਹਿਲਾਂ ਦਿਓ।",
+  "Speak your situation": "ਆਪਣੀ ਸਥਿਤੀ ਬਾਰੇ ਦੱਸੋ",
+  "Writing down what you said…": "ਜੋ ਤੁਸੀਂ ਕਿਹਾ, ਉਹ ਲਿਖੋ..."
  },
  "od-IN": {
   "Website language": "ୱେବସାଇଟ୍ ଭାଷା",
@@ -877,7 +895,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ସେହି ରେକର୍ଡିଂ ଅତ୍ୟଧିକ ଲମ୍ବା ଅଟେ। ଏହାକୁ 30 ସେକେଣ୍ଡରୁ କମ୍ ରଖନ୍ତୁ।",
   "The recording is empty. Check your microphone.": "ରେକର୍ଡିଂ ଖାଲି ଅଛି। ତୁମର ମାଇକ୍ରୋଫୋନ୍ ଯାଞ୍ଚ କର।",
   "I couldn't hear that. Move closer to the mic and try again.": "ମୁଁ ତାହା ଶୁଣିପାରିଲି ନାହିଁ। ମାଇକ୍ରୋଫୋନ୍ ନିକଟକୁ ଯାଅ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କର।",
-  "Answer at least one question first.": "ପ୍ରଥମେ ଅତି କମରେ ଗୋଟିଏ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଅ।"
+  "Answer at least one question first.": "ପ୍ରଥମେ ଅତି କମରେ ଗୋଟିଏ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଅ।",
+  "Speak your situation": "ତୁମର ପରିସ୍ଥିତି କୁହ |",
+  "Writing down what you said…": "ତୁମେ ଯାହା କହିଲ ତାହା ଲେଖି ରଖ..."
  },
  "as-IN": {
   "Website language": "ৱেবছাইটৰ ভাষা",
@@ -965,7 +985,9 @@
   "That recording is too long. Keep it under 30 seconds.": "সেই ৰেকৰ্ডিংটো বহুত দীঘল। ইয়াক 30 ছেকেণ্ডৰ তলত ৰাখক।",
   "The recording is empty. Check your microphone.": "ৰেকৰ্ডিংটো খালী। আপোনাৰ মাইক্ৰফোনটো পৰীক্ষা কৰক।",
   "I couldn't hear that. Move closer to the mic and try again.": "মই সেইটো শুনিব পৰা নাই। মাইকত অলপ ওচৰ চাপি পুনৰ চেষ্টা কৰক।",
-  "Answer at least one question first.": "অন্ততঃ এটা প্ৰশ্নৰ উত্তৰ দিয়ক।"
+  "Answer at least one question first.": "অন্ততঃ এটা প্ৰশ্নৰ উত্তৰ দিয়ক।",
+  "Speak your situation": "তোমাৰ পৰিস্থিতিটো কোৱা",
+  "Writing down what you said…": "তুমি কি কৈছিলা লিখি লোৱা..."
  },
  "ur-IN": {
   "Website language": "ویب سائٹ کی زبان",
@@ -1053,7 +1075,9 @@
   "That recording is too long. Keep it under 30 seconds.": "وہ ریکارڈنگ بہت لمبی ہے۔ اسے 30 سیکنڈ سے کم رکھیں۔",
   "The recording is empty. Check your microphone.": "ریکارڈنگ خالی ہے۔ اپنا مائیکروفون چیک کریں۔",
   "I couldn't hear that. Move closer to the mic and try again.": "مجھے وہ سنائی نہیں دیا۔ مائیک کے قریب جائیں اور دوبارہ کوشش کریں۔",
-  "Answer at least one question first.": "پہلے کم از کم ایک سوال کا جواب دیں۔"
+  "Answer at least one question first.": "پہلے کم از کم ایک سوال کا جواب دیں۔",
+  "Speak your situation": "اپنی صورتحال بیان کریں",
+  "Writing down what you said…": "جو آپ نے کہا اسے لکھیں..."
  },
  "ne-IN": {
   "Website language": "वेबसाइट भाषा",
@@ -1141,7 +1165,9 @@
   "That recording is too long. Keep it under 30 seconds.": "त्यो रेकर्डिङ धेरै लामो छ। यसलाई 30 सेकेन्ड भित्र राख्नुहोस्।",
   "The recording is empty. Check your microphone.": "रेकर्डिङ खाली छ। आफ्नो माइक्रोफोन जाँच गर्नुहोस्।",
   "I couldn't hear that. Move closer to the mic and try again.": "मैले त्यो सुन्न सकिनँ। माइकको नजिक जानुहोस् र फेरि प्रयास गर्नुहोस्।",
-  "Answer at least one question first.": "पहिले कम्तीमा एउटा प्रश्नको जवाफ दिनुहोस्।"
+  "Answer at least one question first.": "पहिले कम्तीमा एउटा प्रश्नको जवाफ दिनुहोस्।",
+  "Speak your situation": "आफ्नो अवस्था बताउनुहोस्",
+  "Writing down what you said…": "तपाईंले भनेको कुरा लेख्नुहोस्..."
  },
  "kok-IN": {
   "Website language": "वेबसायटीची भास",
@@ -1229,7 +1255,9 @@
   "That recording is too long. Keep it under 30 seconds.": "तें रेकॉर्डिंग खूब लांब आसा. तें 30 सेकंदां भितर दवरात.",
   "The recording is empty. Check your microphone.": "रेकॉर्डिंग रिकामें आसा. तुमचो मायक्रोफोन तपासात.",
   "I couldn't hear that. Move closer to the mic and try again.": "म्हाका तें आयकूंक मेळ्ळें ना. मायकाचेर लागीं वचून परतून यत्न करात.",
-  "Answer at least one question first.": "पयलीं उण्यांत उणें एक प्रस्नाक जाप दिवची."
+  "Answer at least one question first.": "पयलीं उण्यांत उणें एक प्रस्नाक जाप दिवची.",
+  "Speak your situation": "तुजी परिस्थिती सांग",
+  "Writing down what you said…": "तुवें कितें सांगलें तें बरोवन दवर..."
  },
  "mai-IN": {
   "Website language": "वेबसाइटक भाषा",
@@ -1317,7 +1345,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ओ रिकॉर्डिंग बहुत लंबा अछि। एकरा 30 सेकंड सँ कम राखू।",
   "The recording is empty. Check your microphone.": "रिकॉर्डिंग खाली अछि। अपन माइक जाँचू।",
   "I couldn't hear that. Move closer to the mic and try again.": "हमरा ओ नहि सुनल। माइकक नजदीक जाऊ आ फेर प्रयास करू।",
-  "Answer at least one question first.": "कम सँ कम एक प्रश्नक उत्तर पहिने दिअ।"
+  "Answer at least one question first.": "कम सँ कम एक प्रश्नक उत्तर पहिने दिअ।",
+  "Speak your situation": "अपन स्थिति कहू",
+  "Writing down what you said…": "जे कहलौं ओ लिखू..."
  },
  "doi-IN": {
   "Website language": "वैबसाइट दी भाशा",
@@ -1405,7 +1435,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ओह् रिकार्डिंग मता लंबा ऐ। इसगी 30 सकिंटें शा घट्ट रक्खो।",
   "The recording is empty. Check your microphone.": "रिकार्डिंग खाली ऐ। अपना माइक्रोफोन जांचो।",
   "I couldn't hear that. Move closer to the mic and try again.": "मिगी ओह् सुनाई नेईं दित्ता। माइक दे नेड़े जाओ ते परतियै कोशश करो।",
-  "Answer at least one question first.": "पैह्‌लें घट्टोघट्ट इक सवालै दा जबाब देओ।"
+  "Answer at least one question first.": "पैह्‌लें घट्टोघट्ट इक सवालै दा जबाब देओ।",
+  "Speak your situation": "अपनी स्थिति दस्सो",
+  "Writing down what you said…": "जेह्‌‌ड़ा तुसें आखेआ, उस्सी लिखो..."
  },
  "sa-IN": {
   "Website language": "**जालस्थलभाषा**",
@@ -1493,7 +1525,9 @@
   "That recording is too long. Keep it under 30 seconds.": "तत् अभिलेखनं अतिदीर्घम् अस्ति। तत् 30 क्षणेषु स्थापय।",
   "The recording is empty. Check your microphone.": "अभिलेखनं रिक्तम् अस्ति। स्वस्य ध्वनिवर्धकं परीक्ष्य।",
   "I couldn't hear that. Move closer to the mic and try again.": "तत् श्रोतुं न शक्तम्। ध्वनिवर्धकस्य समीपे गत्वा पुनः प्रयत्नं कुरु।",
-  "Answer at least one question first.": "प्रथमं एकस्य प्रश्नस्य उत्तरं लिख।"
+  "Answer at least one question first.": "प्रथमं एकस्य प्रश्नस्य उत्तरं लिख।",
+  "Speak your situation": "स्वस्याः स्थितिं वद",
+  "Writing down what you said…": "यत् उक्तं तत् लिख।"
  },
  "ks-IN": {
   "Website language": "ویب سٲیِٹٕچ زبان",
@@ -1581,7 +1615,9 @@
   "That recording is too long. Keep it under 30 seconds.": "سُہ رِکارڈِنٛگ چھُ واریاہ زیٛادٕ۔ کٔرِو اَتھ 30 سیکنٛڈَن بۄن تھاوُن۔",
   "The recording is empty. Check your microphone.": "رِکارڈِنٛگ چھُ خٲلی۔ کٔرِو پنُن مائیکروفون وُچھُن۔",
   "I couldn't hear that. Move closer to the mic and try again.": "مےٚ ہیٚو نہٕ سُہ بوٗزِتھ۔ کٔرِو مائِکَس نزدیٖک تہٕ کٔرِو دوبارٕ کوٗشِش۔",
-  "Answer at least one question first.": "گۄڈٕ کٔرِو کم از کم اَکھ سوالُک جواب۔"
+  "Answer at least one question first.": "گۄڈٕ کٔرِو کم از کم اَکھ سوالُک جواب۔",
+  "Speak your situation": "پنٕنۍ حال بیان کٔرِو",
+  "Writing down what you said…": "یُس تُہۍ وونۍ تٔمۍ لیٚکھِو..."
  },
  "sd-IN": {
   "Website language": "वेबसाइट जी ज़बान",
@@ -1669,7 +1705,9 @@
   "That recording is too long. Keep it under 30 seconds.": "उहा रिकॉर्डिंग घणी वॾी आहे। इनखे 30 सेकंड खां घटि रखियो।",
   "The recording is empty. Check your microphone.": "रिकॉर्डिंग ख़ाली आहे। पंहिंजो माइक्रोफ़ोन जाचियो।",
   "I couldn't hear that. Move closer to the mic and try again.": "मूंखे उहो ॿुधणु में कोन आयो। माइक जे वधीक वेझो हटो ऐं वरी कोशिश करियो।",
-  "Answer at least one question first.": "पहिरीं घटि में घटि हिक सवाल जो जवाब ॾियो।"
+  "Answer at least one question first.": "पहिरीं घटि में घटि हिक सवाल जो जवाब ॾियो।",
+  "Speak your situation": "पंहिंजी हालत बयान करियो",
+  "Writing down what you said…": "जेको तव्हां चयो, उहो लिखो..."
  },
  "sat-IN": {
   "Website language": "ᱣᱮᱵᱥᱟᱭᱤᱴ ᱨᱮᱭᱟᱜ ᱯᱟᱹᱨᱥᱤ",
@@ -1757,7 +1795,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ᱚᱱᱟ ᱨᱮᱠᱚᱨᱰᱤᱝ ᱫᱚ ᱟᱹᱰᱤ ᱡᱤᱞᱤᱧ ᱜᱮᱭᱟ ᱾ ᱱᱚᱣᱟ ᱫᱚ 30 ᱥᱮᱠᱮᱱᱰ ᱞᱟᱛᱟᱨ ᱨᱮ ᱫᱚᱦᱚᱭ ᱢᱮ ᱾",
   "The recording is empty. Check your microphone.": "ᱨᱮᱠᱚᱨᱰᱤᱝ ᱫᱚ ᱵᱷᱟᱨᱟ ᱜᱮᱭᱟ ᱾ ᱟᱢᱟᱜ ᱢᱟᱭᱠᱨᱳᱯᱷᱳᱱ ᱪᱮᱠ ᱢᱮ ᱾",
   "I couldn't hear that. Move closer to the mic and try again.": "ᱤᱧ ᱫᱚ ᱚᱱᱟ ᱵᱟᱹᱧ ᱟᱸᱡᱚᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱ ᱛᱟᱦᱮᱸᱠᱟᱱᱟ ᱾ ᱢᱟᱭᱤᱠ ᱥᱩᱨ ᱥᱮᱡᱽ ᱪᱟᱞᱟᱣ ᱢᱮ ᱟᱨ ᱫᱚᱲᱦᱟ ᱠᱷᱚᱱ ᱠᱩᱨᱩᱢᱩᱴᱩᱭ ᱢᱮ ᱾",
-  "Answer at least one question first.": "ᱯᱟᱹᱦᱤᱞ ᱨᱮ ᱠᱚᱢ ᱥᱮ ᱠᱚᱢ ᱢᱤᱫᱴᱟᱝ ᱠᱩᱠᱞᱤ ᱨᱮᱭᱟᱜ ᱡᱚᱵᱟᱵ ᱮᱢ ᱢᱮ ᱾"
+  "Answer at least one question first.": "ᱯᱟᱹᱦᱤᱞ ᱨᱮ ᱠᱚᱢ ᱥᱮ ᱠᱚᱢ ᱢᱤᱫᱴᱟᱝ ᱠᱩᱠᱞᱤ ᱨᱮᱭᱟᱜ ᱡᱚᱵᱟᱵ ᱮᱢ ᱢᱮ ᱾",
+  "Speak your situation": "ᱟᱢᱟᱜ ᱦᱟᱞᱚᱛ ᱞᱟᱹᱭ ᱢᱮ",
+  "Writing down what you said…": "ᱟᱢ ᱡᱟᱦᱟᱸᱢ ᱞᱟᱹᱭ ᱟᱠᱟᱫᱟ ᱚᱱᱟ ᱚᱞ ᱢᱮ..."
  },
  "mni-IN": {
   "Website language": "ꯋꯦꯕꯁꯥꯏꯠꯀꯤ ꯂꯣꯟ",
@@ -1845,7 +1885,9 @@
   "That recording is too long. Keep it under 30 seconds.": "ꯃꯗꯨꯒꯤ ꯔꯦꯀꯣꯔꯗꯤꯡ ꯑꯗꯨ ꯌꯥꯝꯅ ꯆꯥꯡ ꯀꯥꯡꯈꯩ ꯑꯣꯏꯔꯦ꯫ ꯃꯁꯤꯕꯨ ꯁꯦꯀꯦꯟꯗ 30ꯒꯤ ꯃꯈꯥꯗ ꯊꯝꯃꯨ꯫",
   "The recording is empty. Check your microphone.": "ꯔꯦꯀꯣꯔꯗꯤꯡ ꯑꯗꯨ ꯏꯝꯄꯇꯤ ꯑꯣꯏꯔꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯃꯥꯏꯀ꯭ꯔꯣꯐꯣꯟ ꯑꯗꯨ ꯌꯦꯡꯁꯤꯟꯅꯕꯤꯌꯨ꯫",
   "I couldn't hear that. Move closer to the mic and try again.": "ꯑꯩꯍꯥꯛꯅ ꯃꯗꯨ ꯇꯥꯕ ꯉꯝꯗꯦ꯫ ꯃꯥꯏꯀ꯭ꯔꯣꯐꯣꯟ ꯑꯗꯨꯒꯤ ꯃꯅꯛꯇ ꯍꯦꯟꯅ ꯅꯛꯁꯤꯟꯅꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅ ꯇꯧꯕꯤꯌꯨ꯫",
-  "Answer at least one question first.": "ꯑꯍꯥꯟ"
+  "Answer at least one question first.": "ꯑꯍꯥꯟ",
+  "Speak your situation": "ꯅꯍꯥꯛꯀꯤ ꯐꯤꯕꯝ ꯑꯗꯨ ꯐꯣꯡꯗꯣꯛꯎ",
+  "Writing down what you said…": "ꯅꯍꯥꯛꯅ ꯍꯥꯏꯈꯤꯕ ꯑꯗꯨ ꯏꯁꯤꯟꯕꯤꯌꯨ..."
  },
  "brx-IN": {
   "Website language": "**वेबसाइटनि राव**",
@@ -1933,6 +1975,8 @@
   "That recording is too long. Keep it under 30 seconds.": "बै रेकर्डिंआ जोबोद गोलाव। बेखौ 30 सेकेन्डनि सिङाव लाखि।",
   "The recording is empty. Check your microphone.": "रेकर्डिंआ लांदां। नोंनि माइकखौ नायग्रो।",
   "I couldn't hear that. Move closer to the mic and try again.": "आं बेखौ खोनानो मोनाखैमोन। माइकनि खाथिआव थां आरो फिन नाजा।",
-  "Answer at least one question first.": "गिबियाव खमैबो मोनसे सोंथिनि फिन हो।"
+  "Answer at least one question first.": "गिबियाव खमैबो मोनसे सोंथिनि फिन हो।",
+  "Speak your situation": "नोंनि थासारिखौ बुं",
+  "Writing down what you said…": "नों मा बुंदोंमोन बेखौ लिरना दोन..."
  }
 }

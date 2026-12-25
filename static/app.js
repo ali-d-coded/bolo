@@ -139,21 +139,25 @@ function stopRecording(discard) {
   recorder = null;
 }
 
-async function startRecording() {
+async function startRecording(button = $("mic"), hint = $("mic-hint"), send = sendAnswer) {
   const id = run;
+  const idleLabel = button.dataset.i18nLabel;
   $("error").hidden = true;
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
     return fail("This browser can't record. Open the link in Chrome or Safari over https.");
   }
-  $("mic").disabled = true;
+  button.disabled = true;
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch {
-    $("mic").disabled = false;
+    button.disabled = false;
     return fail("The microphone is blocked. Allow it in your browser's site settings, then tap the mic.");
   }
-  if (id !== run) return stream.getTracks().forEach((track) => track.stop());
+  if (id !== run) {
+    if (button !== $("mic")) button.disabled = false;  // the practice mic is reset by startScene
+    return stream.getTracks().forEach((track) => track.stop());
+  }
   voice.pause();
 
   const context = new AudioContext();
@@ -164,7 +168,7 @@ async function startRecording() {
     if (context.state === "closed") return;
     meter.getByteTimeDomainData(samples);
     const peak = samples.reduce((max, v) => Math.max(max, Math.abs(v - 128)), 0);
-    $("mic").style.setProperty("--level", Math.min(1, peak / 60).toFixed(2));
+    button.style.setProperty("--level", Math.min(1, peak / 60).toFixed(2));
     requestAnimationFrame(pulse);
   })();
 
@@ -176,27 +180,48 @@ async function startRecording() {
     clearTimeout(timer);
     stream.getTracks().forEach((track) => track.stop());
     context.close();
-    $("mic").classList.remove("recording");
-    $("mic").style.setProperty("--level", 0);
-    $("mic").dataset.i18nLabel = "Start recording";
-    $("mic").setAttribute("aria-label", t("Start recording"));
-    if (!current.discard && id === run) sendAnswer(new Blob(chunks, { type: current.mimeType }));
+    button.classList.remove("recording");
+    button.style.setProperty("--level", 0);
+    button.dataset.i18nLabel = idleLabel;
+    button.setAttribute("aria-label", t(idleLabel));
+    if (!current.discard && id === run) send(new Blob(chunks, { type: current.mimeType }));
+    else say(hint, "");
   };
   current.start();
   recorder = current;
-  $("mic").disabled = false;
-  $("mic").classList.add("recording");
-  $("mic").dataset.i18nLabel = "Stop recording and send";
-  $("mic").setAttribute("aria-label", t("Stop recording and send"));
-  say($("mic-hint"), "Listening. Tap again when you finish (30 seconds at most).");
+  button.disabled = false;
+  button.classList.add("recording");
+  button.dataset.i18nLabel = "Stop recording and send";
+  button.setAttribute("aria-label", t("Stop recording and send"));
+  say(hint, "Listening. Tap again when you finish (30 seconds at most).");
+}
+
+function recording(blob) {
+  const form = new FormData();
+  form.append("audio", blob, blob.type.includes("mp4") ? "answer.mp4" : "answer.webm");
+  return form;
+}
+
+// the words land in the box, so the learner can fix them before starting
+async function writeSituation(blob) {
+  const id = run;
+  $("dictate").disabled = true;
+  say($("dictate-hint"), "Writing down what you said…");
+  try {
+    const data = await api("/api/transcribe", { method: "POST", body: recording(blob) });
+    if (id === run) $("describe").value = data.text;
+  } catch (error) {
+    if (id === run) fail(error.message);
+  }
+  say($("dictate-hint"), "");
+  $("dictate").disabled = false;
 }
 
 async function sendAnswer(blob) {
   const id = run;
   $("mic").disabled = true;
   say($("mic-hint"), "Thinking about your answer…");
-  const form = new FormData();
-  form.append("audio", blob, blob.type.includes("mp4") ? "answer.mp4" : "answer.webm");
+  const form = recording(blob);
   form.append("session", JSON.stringify(session));
   try {
     const data = await api("/api/turn", { method: "POST", body: form });
@@ -321,7 +346,8 @@ SCENES.forEach(([title, partner, goal, line], i) => {
 $("custom").onsubmit = async (event) => {
   event.preventDefault();
   const id = ++run;
-  const button = event.submitter || $("custom").querySelector("button");
+  stopRecording(true);
+  const button = event.submitter || $("custom").querySelector(".primary");
   $("error").hidden = true;
   button.disabled = true;
   say(button, "Getting ready…");
@@ -335,6 +361,7 @@ $("custom").onsubmit = async (event) => {
   say(button, "Start this situation");
 };
 $("mic").onclick = () => (recorder ? stopRecording(false) : startRecording());
+$("dictate").onclick = () => (recorder ? stopRecording(false) : startRecording($("dictate"), $("dictate-hint"), writeSituation));
 $("replay").onclick = () => { voice.currentTime = 0; voice.play().catch(() => {}); };
 $("finish").onclick = makeReport;
 $("again").onclick = () => startScene(session.scene);

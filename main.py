@@ -173,6 +173,28 @@ def speak(client, text, language):
         return None
 
 
+def read_clip(audio: UploadFile):
+    clip = audio.file.read(MAX_AUDIO_BYTES + 1)
+    if len(clip) > MAX_AUDIO_BYTES:
+        raise HTTPException(413, "That recording is too long. Keep it under 30 seconds.")
+    if not clip:
+        raise HTTPException(422, "The recording is empty. Check your microphone.")
+    return clip
+
+
+def hear(client, audio, clip, language, mode):
+    kind = (audio.content_type or "audio/webm").split(";")[0]
+    try:
+        heard = client.speech_to_text.transcribe(
+            file=(audio.filename or "clip.webm", clip, kind), model="saaras:v4", mode=mode, language_code=language,
+        ).transcript
+    except Exception as error:
+        raise upstream(error) from error
+    if not (heard or "").strip():
+        raise HTTPException(422, "I couldn't hear that. Move closer to the mic and try again.")
+    return heard.strip()
+
+
 def role(settings: Settings):
     scene = settings.scene
     return (
@@ -201,6 +223,14 @@ def coach(settings: Settings):
 
 def transcript_of(history):
     return "\n".join(f"{'Partner' if line.who == 'partner' else 'Learner'}: {line.text}" for line in history)
+
+
+@app.post("/api/transcribe")
+def dictate(request: Request, audio: UploadFile = File()):
+    """Speak the situation instead of typing it, in any language."""
+    clip = read_clip(audio)
+    spend(request)
+    return {"text": hear(sarvam(), audio, clip, "unknown", "transcribe")[:500]}
 
 
 @app.post("/api/scene")
@@ -232,23 +262,10 @@ def turn(request: Request, audio: UploadFile = File(), session: str = Form(max_l
         state = Session.model_validate_json(session)
     except ValidationError as error:
         raise HTTPException(422, "That practice session is not valid. Start again.") from error
-    clip = audio.file.read(MAX_AUDIO_BYTES + 1)
-    if len(clip) > MAX_AUDIO_BYTES:
-        raise HTTPException(413, "That recording is too long. Keep it under 30 seconds.")
-    if not clip:
-        raise HTTPException(422, "The recording is empty. Check your microphone.")
+    clip = read_clip(audio)
     spend(request)
     client = sarvam()
-    kind = (audio.content_type or "audio/webm").split(";")[0]
-    try:
-        heard = client.speech_to_text.transcribe(
-            file=(audio.filename or "clip.webm", clip, kind),
-            model="saaras:v4", mode="verbatim", language_code=state.practice,
-        ).transcript
-    except Exception as error:
-        raise upstream(error) from error
-    if not (heard or "").strip():
-        raise HTTPException(422, "I couldn't hear that. Move closer to the mic and try again.")
+    heard = hear(client, audio, clip, state.practice, "verbatim")
     last = sum(line.who == "you" for line in state.history) + 1 >= ROUNDS
     english = state.practice == "en-IN"
     # two calls: one prompt doing both jobs mixed up the languages and whose side the partner is on

@@ -1,62 +1,37 @@
 # Bolo
 
-Rehearse a real conversation out loud before you have it: a job interview, a viva, a doctor visit, or any situation you describe. Your partner speaks, you answer, and a coach corrects you in your own language. After up to 5 answers you get a report.
+Rehearse a real conversation out loud before you have it. Your partner speaks, you answer, and a coach corrects you in your own language.
 
-The website asks for your language on the first visit and can be switched from the top bar: English and 22 Indian languages. You can practise speaking, and get mistakes explained, in 11 of them.
+## Features
 
-## Sarvam products used
+- **Any situation.** Job interview, college interview, viva, doctor visit, bank, angry customer, asking for a raise, airport immigration, or one you describe yourself.
+- **Speak instead of typing.** Tap the mic beside the situation box and describe it in your own language.
+- **A partner that talks back.** It asks questions aloud and reacts to what you say. Choose Easy, Medium or Hard.
+- **Coaching after every answer.** What you did well, what to fix, and a better way to say it.
+- **A final report.** Scores for clarity, grammar and politeness, your main mistakes and what to practise next.
+- **Your language.** The website can be read in English and 22 Indian languages. You can practise speaking, and get explanations, in 11 of them.
 
-| Product | Model | Job |
-|---|---|---|
-| Saaras | `saaras:v4` | Turns your speech into text |
-| Sarvam 105B | `sarvam-105b` | Plays the partner, coaches you, writes the report |
-| Bulbul | `bulbul:v4-flash` | Speaks the partner's lines |
-| Sarvam Translate | `sarvam-translate:v1` | Translates the website text ([translate_ui.py](translate_ui.py)) |
+## How to use it
 
-## Run it (Windows PowerShell)
+1. Choose your website language on the first visit. You can change it later from the top bar.
+2. Pick a ready-made situation, or describe your own by typing it or tapping the mic beside the box.
+3. Choose the language to practise, the language for explanations and the difficulty.
+4. Listen to your partner. Tap the mic, answer, and tap again. Allow the microphone when your browser asks.
+5. Read the correction and answer the next question. There are up to 5.
+6. Tap **See my report**, then try again to beat your best score.
 
-You need Python 3.12 and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+## Built with Sarvam
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:SARVAM_API_KEY = "your-key"
-.\.venv\Scripts\python.exe -m uvicorn main:app --port 8000
-```
-
-Open <http://localhost:8000> and allow the microphone.
-
-## Change the website text
-
-All page text is listed in `static/strings.json`. After editing it, run `python translate_ui.py` with your key set; only new strings are sent to Sarvam.
-
-## Test
-
-The tests use a fake Sarvam client, so they spend no credits.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe test_app.py
-```
-
-## Put it online (Render)
-
-Create a **Web Service** from the GitHub repo with these settings:
-
-| Setting | Value |
+| Model | Job |
 |---|---|
-| Build command | `pip install -r requirements.txt` |
-| Start command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
-| Environment variable | `SARVAM_API_KEY` = your key |
-| Environment variable | `PYTHON_VERSION` = `3.12.10` |
-
-The microphone works only on `https` or `localhost`.
+| Saaras `saaras:v4` | Turns your speech into text |
+| Sarvam 105B `sarvam-105b` | Plays the partner, coaches you and writes the report |
+| Bulbul `bulbul:v4-flash` | Speaks the partner's lines |
 
 ## Limits
 
-- Each answer is under 30 seconds.
-- The coach reads the transcript, so it judges words and grammar, not accent.
-- The translations are machine made and have not been checked by native speakers.
+- Each recording can be up to 30 seconds.
+- The coach judges your words and grammar, not your accent.
 - This is practice only, not medical, legal or financial advice.
-- To protect credits, a day allows 600 requests in total and 100 per visitor. The counts reset when the server restarts. Change `TOTAL_DAILY` and `PER_VISITOR_DAILY` in `main.py`.
-- Recordings go to Sarvam to be processed. The app does not store them. Only your best scores are kept, in your own browser.
+- Recordings are sent to Sarvam for processing and the app does not store them. Your best scores stay in your browser.
+- There is a daily usage limit.
