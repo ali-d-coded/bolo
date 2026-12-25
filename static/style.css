@@ -88,8 +88,17 @@ dd i { display: block; height: 100%; background: var(--peacock); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-#dictate { flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0; border-radius: 50%; background: var(--card); }
-#dictate svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
-#dictate.recording { border-color: var(--rani); background: var(--rani); color: #fff; box-shadow: 0 0 0 calc(var(--level, 0) * .7rem) rgb(200 36 95 / .3); }
-#dictate-hint { margin: .4rem 0 0; }
-#dictate-hint:empty { display: none; }
+#home { padding-bottom: 6rem; }
+#command { position: fixed; inset-block-end: 1.2rem; inset-inline-end: 1.2rem; z-index: 2; display: grid; place-items: center; width: 4.2rem; height: 4.2rem; padding: 0; border: 0; border-radius: 50%; background: var(--rani); color: #fff; box-shadow: 0 .4rem 1.2rem rgb(29 26 77 / .35); }
+#command svg { width: 2rem; height: 2rem; fill: currentColor; }
+#command.recording { background: var(--ink); box-shadow: 0 0 0 calc(.3rem + var(--level, 0) * 1rem) rgb(200 36 95 / .35); }
+#command-hint { position: fixed; inset-block-end: 6.2rem; inset-inline-end: 1.2rem; z-index: 2; max-width: min(18rem, 80vw); margin: 0; padding: .7rem 1rem; border-radius: 1rem; background: var(--ink); color: #fff; }
+#command-hint:empty { display: none; }
+
+.upload { display: inline-flex; margin-top: .7rem; cursor: pointer; }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload span { padding: .55rem 1.1rem; border: 2px dashed currentColor; border-radius: 2rem; font-weight: 600; }
+.upload input:focus-visible + span { outline: 3px solid var(--rani); outline-offset: 2px; }
+#document-hint:empty, #translated:empty { display: none; }
+#translated { font-size: 1.1rem; opacity: .85; }
+#translate { display: block; margin: 0 auto .6rem; }

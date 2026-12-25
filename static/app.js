@@ -88,6 +88,9 @@ function element(tag, text, className) {
 
 function partnerSays(text, audio) {
   $("line").textContent = text;
+  $("translated").textContent = "";
+  $("translate").hidden = !text || session.help === session.practice;
+  $("translate").disabled = false;
   voice.pause();
   $("replay").hidden = !audio;
   if (!audio) return;
@@ -139,7 +142,7 @@ function stopRecording(discard) {
   recorder = null;
 }
 
-async function startRecording(button = $("mic"), hint = $("mic-hint"), send = sendAnswer) {
+async function startRecording(button = $("mic"), hint = $("mic-hint"), send = sendAnswer, listening = "Listening. Tap again when you finish (30 seconds at most).") {
   const id = run;
   const idleLabel = button.dataset.i18nLabel;
   $("error").hidden = true;
@@ -193,7 +196,7 @@ async function startRecording(button = $("mic"), hint = $("mic-hint"), send = se
   button.classList.add("recording");
   button.dataset.i18nLabel = "Stop recording and send";
   button.setAttribute("aria-label", t("Stop recording and send"));
-  say(hint, "Listening. Tap again when you finish (30 seconds at most).");
+  say(hint, listening);
 }
 
 function recording(blob) {
@@ -202,19 +205,31 @@ function recording(blob) {
   return form;
 }
 
-// the words land in the box, so the learner can fix them before starting
-async function writeSituation(blob) {
+// one spoken request fills in the choices; they stay on screen so a mishearing can be fixed
+async function setUp(blob) {
   const id = run;
-  $("dictate").disabled = true;
-  say($("dictate-hint"), "Writing down what you said…");
+  $("command").disabled = true;
+  say($("command-hint"), "Writing down what you said…");
+  let note = "";
   try {
-    const data = await api("/api/transcribe", { method: "POST", body: recording(blob) });
-    if (id === run) $("describe").value = data.text;
+    const data = await api("/api/command", { method: "POST", body: recording(blob) });
+    if (id === run) {
+      if (data.situation) $("describe").value = data.situation;
+      for (const [field, value] of [["practice", data.practice], ["help", data.help], ["level", data.level]]) {
+        if (value) $(field).value = value;
+      }
+      if (data.unsupported) fail("That language is not available for practice yet.");
+      else if (data.start && $("describe").value.trim()) $("custom").requestSubmit();
+      else {
+        note = "Check your choices, then tap Start.";
+        $("custom").scrollIntoView({ block: "start" });
+      }
+    }
   } catch (error) {
     if (id === run) fail(error.message);
   }
-  say($("dictate-hint"), "");
-  $("dictate").disabled = false;
+  say($("command-hint"), note);
+  $("command").disabled = false;
 }
 
 async function sendAnswer(blob) {
@@ -283,6 +298,8 @@ async function makeReport() {
     $("overall").textContent = `${overall}/100`;
     say($("best-label"), before === undefined ? "This was your first try." : "Your best score before this:");
     $("best-score").textContent = before ?? "";
+    $("goal-chance").hidden = data.goal_chance == null;
+    $("goal-score").textContent = `${data.goal_chance}%`;
     $("summary").textContent = data.summary;
     $("scores").replaceChildren(...scores.flatMap((name) => {
       const label = element("dt");
@@ -360,8 +377,51 @@ $("custom").onsubmit = async (event) => {
   button.disabled = false;
   say(button, "Start this situation");
 };
+$("translate").onclick = async () => {
+  const id = run;
+  const text = $("line").textContent;
+  $("translate").disabled = true;
+  try {
+    const data = await api("/api/translate", json({ text: text.slice(0, 600), source: session.practice, target: session.help }));
+    if (id === run && $("line").textContent === text) {
+      $("translated").textContent = data.text;
+      $("translate").hidden = true;
+    }
+  } catch (error) {
+    if (id !== run) return;
+    fail(error.message);
+    $("translate").disabled = false;
+  }
+};
+
+$("document").onchange = async () => {
+  const file = $("document").files[0];
+  $("document").value = "";  // choosing the same file again should work
+  if (!file) return;
+  const id = ++run;
+  stopRecording(true);
+  $("error").hidden = true;
+  if (file.size > 5_000_000) return fail("Use a PDF or photo up to 5 MB.");
+  const form = new FormData();
+  form.append("file", file);
+  form.append("help", $("help").value);
+  form.append("practice", $("practice").value);
+  form.append("description", $("describe").value.trim());
+  $("document").disabled = true;
+  say($("document-hint"), "Reading your document…");
+  try {
+    const scene = await api("/api/document", { method: "POST", body: form });
+    if (id === run) await startScene(scene);
+  } catch (error) {
+    if (id === run) fail(error.message);
+  }
+  say($("document-hint"), "");
+  $("document").disabled = false;
+};
+
 $("mic").onclick = () => (recorder ? stopRecording(false) : startRecording());
-$("dictate").onclick = () => (recorder ? stopRecording(false) : startRecording($("dictate"), $("dictate-hint"), writeSituation));
+$("command").onclick = () => (recorder ? stopRecording(false) : startRecording($("command"), $("command-hint"), setUp,
+  "Say your situation and languages, then say start. Tap again when you finish."));
 $("replay").onclick = () => { voice.currentTime = 0; voice.play().catch(() => {}); };
 $("finish").onclick = makeReport;
 $("again").onclick = () => startScene(session.scene);

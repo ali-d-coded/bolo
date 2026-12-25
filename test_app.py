@@ -88,13 +88,38 @@ assert set(re.findall(r'data-i18n(?:-placeholder|-label)?="([^"]+)"', read("inde
 assert set(re.findall(r'say\([^\n]*?, "([^"]+)"', read("app.js"))) <= set(strings)
 assert set(re.findall(r'HTTPException\(\d+, "([^"]+)"', Path(main.__file__).read_text(encoding="utf-8"))) <= set(strings)
 assert len(translations) == 22
-for code in translations:
+for code in (c for c in main.LANGUAGES if c != "en-IN"):  # other site languages fall back to English
     assert all(translations[code].get(text) for text in strings), code
 
-# the situation can be spoken instead of typed
-spoken = client.post("/api/transcribe", files={"audio": ("a.webm", b"x", "audio/webm")})
-assert spoken.status_code == 200 and spoken.json()["text"], spoken.text
-assert client.post("/api/transcribe", files={"audio": ("a.webm", b"", "audio/webm")}).status_code == 422
+# one spoken request becomes the practice choices; anything unknown is dropped
+reply = {"situation": "job interview", "practice": "English", "explain": "Malayalam", "difficulty": "Tough", "start": "yes", "unsupported": ""}
+fake = N(chat=N(completions_v2=lambda **kw: N(choices=[N(message=N(content=json.dumps(reply)))])))
+assert main.understand(fake, "x") == {"situation": "job interview", "practice": "en-IN", "help": "ml-IN", "level": "tough", "start": True, "unsupported": False}
+reply.update(practice="Klingon", explain="", difficulty="insane", start="no", unsupported="Klingon")
+assert main.understand(fake, "x") == {"situation": "job interview", "practice": None, "help": None, "level": None, "start": False, "unsupported": True}
+assert client.post("/api/command", files={"audio": ("a.webm", b"", "audio/webm")}).status_code == 422
+
+# document upload, translation and the goal check
+from types import SimpleNamespace as NS
+
+pdf = {"file": ("cv.pdf", b"%PDF", "application/pdf")}
+block = NS(text="Skills: Python")
+extra = NS(
+    doc_ai=NS(parse=lambda **kw: NS(job_id="j"), get_status=lambda job: NS(status="completed"),
+              get_results=lambda job: NS(documents=[NS(pages=[NS(blocks=[block])])])),
+    text=NS(translate=lambda **kw: NS(translated_text="translated")),
+    decisions=NS(create=lambda **kw: NS(answers={"goal": NS(noul=0.724)})),
+    chat=NS(completions_v2=lambda **kw: NS(choices=[NS(message=NS(content=json.dumps(
+        {name: name for name in ("title", "partner", "goal", "local_title", "local_partner", "local_goal", "notes")})))])),
+)
+assert main.read_document(extra, "cv.pdf", b"%PDF", "application/pdf", "en-IN") == "Skills: Python"
+assert main.goal_chance(extra, "get hired", []) == 72 and main.goal_chance(NS(), "get hired", []) is None
+fake_sarvam, main.sarvam = main.sarvam, lambda: extra
+assert client.post("/api/document", files=pdf).json()["notes"] == "notes"
+assert client.post("/api/document", files={"file": ("a.exe", b"x", "application/octet-stream")}).status_code == 422
+assert client.post("/api/translate", json={"text": "hi", "source": "en-IN", "target": "ml-IN"}).json() == {"text": "translated"}
+main.sarvam = fake_sarvam
+assert "Skills" in main.role(main.Settings(scene={**SCENE, "notes": "Skills: Python"}))
 
 main.usage["*"] = main.TOTAL_DAILY
 assert client.post("/api/start", json={"scene": SCENE}).status_code == 429

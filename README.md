@@ -5,7 +5,10 @@ Rehearse a real conversation out loud before you have it. Your partner speaks, y
 ## Features
 
 - **Any situation.** Job interview, college interview, viva, doctor visit, bank, angry customer, asking for a raise, airport immigration, or one you describe yourself.
-- **Speak instead of typing.** Tap the mic beside the situation box and describe it in your own language.
+- **Set up by speaking.** Tap the floating mic and say it all in one go, in your own language: "a job interview, practise in English, explain in Malayalam, make it tough, start".
+- **Practise from your document.** Upload a résumé or letter (PDF or photo) and the partner asks about it.
+- **Stuck on a line?** Show your partner's words in your own language.
+- **Did you get there?** The report estimates the chance you reached your goal.
 - **A partner that talks back.** It asks questions aloud and reacts to what you say. Choose Easy, Medium or Hard.
 - **Coaching after every answer.** What you did well, what to fix, and a better way to say it.
 - **A final report.** Scores for clarity, grammar and politeness, your main mistakes and what to practise next.
@@ -14,11 +17,15 @@ Rehearse a real conversation out loud before you have it. Your partner speaks, y
 ## How to use it
 
 1. Choose your website language on the first visit. You can change it later from the top bar.
-2. Pick a ready-made situation, or describe your own by typing it or tapping the mic beside the box.
-3. Choose the language to practise, the language for explanations and the difficulty.
+2. Pick a ready-made situation or type your own, then choose the language to practise, the language for explanations and the difficulty.
+3. Or tap the floating mic and say all of it. Say "start" to begin straight away.
 4. Listen to your partner. Tap the mic, answer, and tap again. Allow the microphone when your browser asks.
 5. Read the correction and answer the next question. There are up to 5.
 6. Tap **See my report**, then try again to beat your best score.
+
+## Set it up
+
+See [README-developer.md](README-developer.md) to run, test and deploy it.
 
 ## Built with Sarvam
 
@@ -27,6 +34,10 @@ Rehearse a real conversation out loud before you have it. Your partner speaks, y
 | Saaras `saaras:v4` | Turns your speech into text |
 | Sarvam 105B `sarvam-105b` | Plays the partner, coaches you and writes the report |
 | Bulbul `bulbul:v4-flash` | Speaks the partner's lines |
+| Document AI | Reads your uploaded résumé or document |
+| Sarvam Translate `sarvam-translate:v1` | Shows the partner's line in your language |
+| Sarvam Prism `sarvam-prism` | Estimates whether you reached your goal |
+| Dictate | Writes down your spoken setup |
 
 ## Limits
 
@@ -34,4 +45,5 @@ Rehearse a real conversation out loud before you have it. Your partner speaks, y
 - The coach judges your words and grammar, not your accent.
 - This is practice only, not medical, legal or financial advice.
 - Recordings are sent to Sarvam for processing and the app does not store them. Your best scores stay in your browser.
+- Documents must be a PDF or photo of up to 5 MB. They are sent to Sarvam for reading and the app does not store them.
 - There is a daily usage limit.

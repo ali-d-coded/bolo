@@ -35,12 +35,13 @@
       <label for="describe" data-i18n="Describe any situation">Describe any situation</label>
       <div class="row">
         <input id="describe" dir="auto" maxlength="500" minlength="5" required placeholder="My landlord will not return my deposit" data-i18n-placeholder="My landlord will not return my deposit">
-        <button id="dictate" type="button" aria-label="Speak your situation" data-i18n-label="Speak your situation">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9Z"/></svg>
-        </button>
         <button class="primary" data-i18n="Start this situation">Start this situation</button>
       </div>
-      <p id="dictate-hint" aria-live="polite"></p>
+      <label class="upload">
+        <input id="document" type="file" accept="application/pdf,image/png,image/jpeg">
+        <span data-i18n="Upload a résumé or document">Upload a résumé or document</span>
+      </label>
+      <p id="document-hint" aria-live="polite"></p>
     </form>
 
     <div class="options">
@@ -57,6 +58,11 @@
 
     <h2 data-i18n="Or choose a situation">Or choose a situation</h2>
     <ul id="scenes"></ul>
+
+    <p id="command-hint" aria-live="polite"></p>
+    <button id="command" type="button" aria-label="Set up your practice by speaking" data-i18n-label="Set up your practice by speaking">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9Z"/></svg>
+    </button>
   </section>
 
   <section id="practise" hidden>
@@ -66,6 +72,8 @@
       <ol id="rounds" aria-label="Progress" data-i18n-label="Progress"></ol>
       <p class="partner"><span data-i18n="You are talking to:">You are talking to:</span> <bdi id="partner-name"></bdi></p>
       <p id="line" aria-live="polite" dir="auto"></p>
+      <p id="translated" aria-live="polite" dir="auto"></p>
+      <button id="translate" type="button" hidden data-i18n="Show in my language">Show in my language</button>
       <button id="replay" type="button" hidden data-i18n="Hear it again">Hear it again</button>
       <button id="mic" type="button" aria-describedby="mic-hint" aria-label="Start recording" data-i18n-label="Start recording">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9Z"/></svg>
@@ -80,6 +88,7 @@
     <h2 id="report-title" tabindex="-1" data-i18n="Your report">Your report</h2>
     <p id="overall"></p>
     <p id="best"><span id="best-label"></span> <span id="best-score"></span></p>
+    <p id="goal-chance" hidden><span data-i18n="Chance you reached your goal:">Chance you reached your goal:</span> <b id="goal-score"></b></p>
     <p id="summary" dir="auto"></p>
     <dl id="scores"></dl>
     <h3 data-i18n="Fix these next">Fix these next</h3>

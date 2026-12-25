@@ -26,6 +26,10 @@ The tests use a fake Sarvam client, so they spend no credits.
 .\.venv\Scripts\python.exe test_app.py
 ```
 
+## Put it online with Docker
+
+Put `SARVAM_API_KEY=your-key` in a `.env` file next to `docker-compose.yml`, run `docker compose up -d --build`, and point an HTTPS reverse proxy at port 3003.
+
 ## Put it online (Render)
 
 | Setting | Value |
