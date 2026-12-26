@@ -2,6 +2,8 @@
 
 Rehearse a real conversation out loud before you have it. Your partner speaks, you answer, and a coach corrects you in your own language.
 
+**[Try Bolo](https://bolo.aliafthab.me)** | **[Watch the demo video](https://bolo.aliafthab.me/static/demo.mp4)** (under 2 minutes)
+
 ## Features
 
 - **Any situation.** Job interview, college interview, viva, doctor visit, bank, angry customer, asking for a raise, airport immigration, or one you describe yourself.
