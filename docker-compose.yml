@@ -1,0 +1,7 @@
+services:
+  bolo:
+    build: .
+    env_file: .env        # holds SARVAM_API_KEY; never committed
+    ports:
+      - "127.0.0.1:3003:8000"
+    restart: unless-stopped
