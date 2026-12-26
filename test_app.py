@@ -64,7 +64,7 @@ assert turn().status_code == 502
 calls["fail"] = None
 calls["broken"] = 1
 assert turn().status_code == 200
-calls["broken"] = 2
+calls["broken"] = 4  # both of a turn's calls, twice each
 assert turn().status_code == 502
 for bad, latin in (("x" * 500, ()), ("\u0928\u092e\u0938\u094d\u0924\u0947", ("reply",))):
     try:
@@ -76,6 +76,12 @@ for bad, latin in (("x" * 500, ()), ("\u0928\u092e\u0938\u094d\u0924\u0947", ("r
 scores = client.post("/api/report", json={"scene": SCENE, "history": answered}).json()
 assert scores["clarity"] == 100 and len(scores["mistakes"]) == 3
 assert client.post("/api/report", json={"scene": SCENE}).status_code == 422
+
+# the report only corrects what the learner said
+history = [main.Line(who="partner", text="Tell me more"), main.Line(who="you", text="I am go to market.")]
+items = ["I am go -> I went", "Tell me more -> Tell me", "market -> market"]
+assert main.own_mistakes(items, history) == ["I am go -> I went"]
+assert client.post("/api/translate", json={"text": "hi", "source": "en-IN", "target": "en-IN"}).json() == {"text": "hi"}
 
 # every piece of page text is listed and translated into every language
 import re

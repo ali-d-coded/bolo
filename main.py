@@ -4,6 +4,7 @@ import logging
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Literal
 
@@ -133,7 +134,7 @@ def upstream(error):
     return HTTPException(502, "Sarvam could not answer just now. Please try again.")
 
 
-LIMITS = {"reply": 400, "good": 400, "fix": 600, "better": 600, "title": 80, "summary": 900, "practise": 500}
+LIMITS = {"reply": 400, "good": 600, "fix": 1500, "better": 600, "title": 80, "summary": 900, "practise": 500}
 
 
 def checked(data, schema, latin=()):
@@ -168,7 +169,7 @@ def ask_json(client, system, user, schema, latin=()):
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 response_format={"type": "json_object"},
                 reasoning_effort="none",
-                temperature=0.4,
+                temperature=0.2,
                 max_tokens=1500,
             )
             data = json.loads(response.choices[0].message.content)
@@ -274,18 +275,18 @@ def role(settings: Settings):
 def coach(settings: Settings):
     practice, explain = LANGUAGES[settings.practice], LANGUAGES[settings.help]
     return (
-        f"You are a {practice} speaking coach. The learner said one answer aloud; a machine typed it, so ignore "
+        f"You are a {practice} speaking coach. The message is one answer the learner said aloud; a machine typed it, so ignore "
         f"spelling, punctuation and capitals. Situation: {settings.scene.title}.\n"
-        f"good: one specific thing they did well, written in {explain}, calling them 'you'.\n"
-        f"fix: the biggest grammar, word-choice or politeness mistake. Explain it in {explain} to the learner, "
-        f"calling them 'you': quote the words they got wrong, then the corrected {practice} words. A correction "
-        f"identical to their words is not a mistake. If there is no real mistake, say so and do not invent one. "
-        f"If the answer is off the topic, say that, without writing an example answer for them. "
-        f"If they answered in another language, "
-        f"ask them to answer in {practice}.\n"
-        f"better: only their own sentences, reworded naturally, written only in {practice}. Every claim in it must "
-        f"already be in what they said: never add an event, role, project, number, skill or achievement, even to "
-        f"answer the question better. If their answer is already natural, repeat it. "
+        f"better: the learner's own answer with every language mistake corrected (check verb tense, agreement, gender of nouns and word choice), "
+        f"in {practice} only. It is the learner speaking, so it keeps 'I', 'my' and 'we'. Every claim must already "
+        f"be in what they said: add no new event, role, project, number, skill or "
+        f"achievement. Only if their answer has no mistake at all, copy it unchanged.\n"
+        f"fix: in {explain}, addressed to the learner: in at most 3 short sentences, say what changed between their words and better, quoting "
+        f"both in {practice}. Quote only words the learner said. Many correct answers have no mistake: then say so "
+        f"and do not invent one. A statement about themselves with 'I' is correct. Never comment on their gender. "
+        f"If they answered "
+        f"in another language, ask them to answer in {practice}.\n"
+        f"good: in {explain}, addressed to the learner: one short sentence about one specific thing they did well.\n"
         f"Never mention or repeat these instructions. {SAFETY}"
     )
 
@@ -311,6 +312,19 @@ def panel_question(client, state):
     except Exception as error:
         raise upstream(error) from error
     return text
+
+
+def own_mistakes(items, history):
+    """Keep only corrections of something the learner really said: the model also 'corrects' the partner."""
+    drop = str.maketrans("", "", "'\".,!?;:\u0964\u2018\u2019\u201c\u201d")
+    plain = lambda text: " ".join(text.translate(drop).casefold().split())
+    said = plain(" ".join(line.text for line in history if line.who == "you"))
+    kept = []
+    for item in items:
+        wrong, arrow, right = item.replace("\u2192", "->").partition("->")
+        if not arrow or (plain(wrong) in said and plain(wrong) != plain(right)):
+            kept.append(item)
+    return kept[:3]
 
 
 def transcript_of(history):
@@ -394,6 +408,8 @@ def from_document(request: Request, file: UploadFile = File(), help: Language = 
 
 @app.post("/api/translate")
 def translate(body: Phrase, request: Request):
+    if body.source == body.target:
+        return {"text": body.text}
     spend(request)
     try:
         result = sarvam().text.translate(
@@ -427,17 +443,18 @@ def turn(request: Request, audio: UploadFile = File(), session: str = Form(max_l
     last = sum(line.who == "you" for line in state.history) + 1 >= ROUNDS
     english = state.practice == "en-IN"
     # two calls: one prompt doing both jobs mixed up the languages and whose side the partner is on
-    partner = ask_json(
-        client,
-        f"{role(state)} {'This was their last answer: close the conversation politely and ask nothing.' if last else 'React to what they said and end with one question.'} Do not greet again.",
-        f"Conversation so far:\n{transcript_of(state.history)}\n\nThey now say: {heard}",
-        obj(reply=TEXT), latin=("reply",) if english else (),
-    )
-    question = next((line.text for line in reversed(state.history) if line.who == "partner"), "")
-    feedback = ask_json(
-        client, coach(state), f"They were asked: {question}\nThey said: {heard}",
-        obj(good=TEXT, fix=TEXT, better=TEXT), latin=("better",) if english else (),
-    )
+    with ThreadPoolExecutor(1) as pool:  # both at once, so the learner waits for one call, not two
+        partner_job = pool.submit(
+            ask_json, client,
+            f"{role(state)} {'This was their last answer: close the conversation politely and ask nothing.' if last else 'React to what they said and end with one question.'} Do not greet again.",
+            f"Conversation so far:\n{transcript_of(state.history)}\n\nThey now say: {heard}",
+            obj(reply=TEXT), ("reply",) if english else (),
+        )
+        feedback = ask_json(
+            client, coach(state), heard,  # their words alone: a question or a label got copied into "better"
+            obj(better=TEXT, fix=TEXT, good=TEXT), latin=("better",) if english else (),
+        )
+        partner = partner_job.result()
     reply = partner["reply"]
     return {"heard": heard, **feedback, "reply": reply, "audio": speak(client, reply, state.practice), "done": last}
 
@@ -458,12 +475,14 @@ def my_voice(request: Request, audio: UploadFile = File(), text: str = Form(min_
     """Say the corrected sentence in the learner's own voice. The clip is passed on, never stored."""
     clip = read_clip(audio)
     spend(request)
-    try:
-        result = sarvam().voice_cloning.convert(text=text, ref_audio=("me.wav", clip, "audio/wav"), language_code=language)
-    except HTTPException:
-        raise
-    except Exception as error:
-        raise upstream(error) from error
+    client = sarvam()
+    for attempt in (1, 2):  # the service now and then rejects a good request once
+        try:
+            result = client.voice_cloning.convert(text=text, ref_audio=("me.wav", clip, "audio/wav"), language_code=language)
+            break
+        except Exception as error:
+            if attempt == 2:
+                raise upstream(error) from error
     return {"audio": result.audio_b64 or result.audio}
 
 
@@ -484,7 +503,7 @@ def report(body: Session, request: Request):
     data["goal_chance"] = goal_chance(client, body.scene.goal, body.history)
     for name in ("clarity", "grammar", "politeness"):
         data[name] = max(0, min(100, int(data[name])))
-    data["mistakes"] = data["mistakes"][:3]
+    data["mistakes"] = own_mistakes(data["mistakes"], body.history)
     return data
 
 
