@@ -115,6 +115,10 @@ async function startScene(scene) {
   $("rounds").replaceChildren();
   $("finish").hidden = true;
   $("followup").hidden = true;
+  // a request abandoned by leaving the screen never re-enables its own button
+  $("finish").disabled = false;
+  say($("finish"), "See my report");
+  $("followup").disabled = false;
   $("practise").classList.remove("answered");
   $("mic").hidden = false;
   $("mic").disabled = true;

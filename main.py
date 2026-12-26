@@ -107,7 +107,8 @@ def spend(request: Request):
         usage.clear()
         usage_day = today
     forwarded = request.headers.get("x-forwarded-for", "")
-    visitor = forwarded.split(",")[0].strip()  # spoofable; TOTAL_DAILY is the real guard or (request.client.host if request.client else "?")
+    # the last entry is the one our proxy added; earlier ones can be faked by the visitor
+    visitor = forwarded.split(",")[-1].strip() or (request.client.host if request.client else "?")
     if usage.get(visitor, 0) >= PER_VISITOR_DAILY or usage.get("*", 0) >= TOTAL_DAILY:
         raise HTTPException(429, "Today's practice limit is used up. Please come back tomorrow.")
     usage[visitor] = usage.get(visitor, 0) + 1

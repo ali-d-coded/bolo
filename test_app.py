@@ -133,6 +133,11 @@ assert client.post("/api/my-voice", files=wav, data={"text": "x" * 601}).status_
 main.sarvam = fake_sarvam
 assert "Skills" in main.role(main.Settings(scene={**SCENE, "notes": "Skills: Python"}))
 
+# each visitor is counted by the address the proxy added, not one they typed
+main.usage.clear()
+client.post("/api/start", json={"scene": SCENE}, headers={"x-forwarded-for": "6.6.6.6, 1.2.3.4"})
+client.post("/api/start", json={"scene": SCENE})
+assert "1.2.3.4" in main.usage and "" not in main.usage and "6.6.6.6" not in main.usage
 main.usage["*"] = main.TOTAL_DAILY
 assert client.post("/api/start", json={"scene": SCENE}).status_code == 429
 print("all tests passed")
